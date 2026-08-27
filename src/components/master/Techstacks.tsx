@@ -2,139 +2,107 @@
 import React from "react";
 
 import {
-	SiJavascript,
-	SiJavascriptHex,
-	SiTypescript,
-	SiTypescriptHex,
-	SiPhpHex,
-	SiPhp,
-	SiNodedotjs,
-	SiNodedotjsHex,
-	SiMysql,
-	SiMysqlHex,
-	SiMongodb,
-	SiMongodbHex,
-	SiPython,
-	SiPythonHex,
-	SiRenpy,
-	SiRenpyHex,
-	SiNextdotjs,
-	SiNextdotjsHex,
-	SiReactHex,
-	SiReact,
-	SiChromewebstore,
-	SiChromewebstoreHex,
-	SiWebpack,
-	SiWebpackHex,
-	SiFigma,
-	SiFigmaHex,
-	SiPrisma,
-	SiPrismaHex,
-	SiExpress,
-	SiExpressHex,
-	SiHtml5,
-	SiHtml5Hex,
-	SiCss3,
-	SiCss3Hex,
-	SiTailwindcss,
-	SiTailwindcssHex,
-	SiSass,
-	SiSassHex,
-	SiFfmpeg,
-	SiFfmpegHex,
-	SiNestjs,
-	SiNestjsHex,
-	SiPostgresql,
-	SiPostgresqlHex,
-	SiGo,
-	SiGoHex,
-	SiDocker,
-	SiDockerHex,
-	SiRedis,
-	SiRedisHex,
+	SiJavascript, SiJavascriptHex,
+	SiTypescript, SiTypescriptHex,
+	SiPhpHex, SiPhp,
+	SiNodedotjs, SiNodedotjsHex,
+	SiMysql, SiMysqlHex,
+	SiMongodb, SiMongodbHex,
+	SiPython, SiPythonHex,
+	SiRenpy, SiRenpyHex,
+	SiNextdotjs, SiNextdotjsHex,
+	SiReactHex, SiReact,
+	SiChromewebstore, SiChromewebstoreHex,
+	SiWebpack, SiWebpackHex,
+	SiFigma, SiFigmaHex,
+	SiPrisma, SiPrismaHex,
+	SiExpress, SiExpressHex,
+	SiHtml5, SiHtml5Hex,
+	SiCss3, SiCss3Hex,
+	SiTailwindcss, SiTailwindcssHex,
+	SiSass, SiSassHex,
+	SiFfmpeg, SiFfmpegHex,
+	SiNestjs, SiNestjsHex,
+	SiPostgresql, SiPostgresqlHex,
+	SiGo, SiGoHex,
+	SiDocker, SiDockerHex,
+	SiRedis, SiRedisHex,
 } from "@icons-pack/react-simple-icons";
-import TechItem from "./TechItem";
 
-function Techstacks() {
+type IconEntry = {
+	icon: React.ComponentType<{ title?: string; color?: string; className?: string }>;
+	hex: string;
+	label: string;
+};
+
+const row1Items: IconEntry[] = [
+	{ icon: SiJavascript, hex: SiJavascriptHex, label: "JavaScript" },
+	{ icon: SiTypescript, hex: SiTypescriptHex, label: "TypeScript" },
+	{ icon: SiHtml5, hex: SiHtml5Hex, label: "HTML5" },
+	{ icon: SiCss3, hex: SiCss3Hex, label: "CSS3" },
+	{ icon: SiReact, hex: SiReactHex, label: "React" },
+	{ icon: SiNextdotjs, hex: SiNextdotjsHex, label: "Next.js" },
+	{ icon: SiTailwindcss, hex: SiTailwindcssHex, label: "Tailwind CSS" },
+	{ icon: SiSass, hex: SiSassHex, label: "Sass" },
+	{ icon: SiNodedotjs, hex: SiNodedotjsHex, label: "Node.js" },
+	{ icon: SiExpress, hex: SiExpressHex, label: "Express" },
+	{ icon: SiNestjs, hex: SiNestjsHex, label: "NestJS" },
+	{ icon: SiPhp, hex: SiPhpHex, label: "PHP" },
+	{ icon: SiPython, hex: SiPythonHex, label: "Python" },
+];
+
+const row2Items: IconEntry[] = [
+	{ icon: SiGo, hex: SiGoHex, label: "Go" },
+	{ icon: SiMysql, hex: SiMysqlHex, label: "MySQL" },
+	{ icon: SiPostgresql, hex: SiPostgresqlHex, label: "PostgreSQL" },
+	{ icon: SiMongodb, hex: SiMongodbHex, label: "MongoDB" },
+	{ icon: SiRedis, hex: SiRedisHex, label: "Redis" },
+	{ icon: SiPrisma, hex: SiPrismaHex, label: "Prisma" },
+	{ icon: SiDocker, hex: SiDockerHex, label: "Docker" },
+	{ icon: SiFigma, hex: SiFigmaHex, label: "Figma" },
+	{ icon: SiWebpack, hex: SiWebpackHex, label: "Webpack" },
+	{ icon: SiChromewebstore, hex: SiChromewebstoreHex, label: "Chrome Extensions" },
+	{ icon: SiFfmpeg, hex: SiFfmpegHex, label: "FFmpeg" },
+	{ icon: SiRenpy, hex: SiRenpyHex, label: "Ren'Py" },
+];
+
+// margin-right per item instead of flex gap so xPercent:-50 lands exactly at set boundary
+function IconItem({ icon: Icon, label }: IconEntry) {
+	return (
+		<span
+			title={label}
+			className="mr-14 shrink-0 inline-flex items-center gap-2 [&_svg]:size-8 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-200"
+		>
+			<Icon title="" color="ffffff" />
+			<span className="text-sm font-mono text-bone-white/60">{label}</span>
+		</span>
+	);
+}
+export function TechRow1() {
 	return (
 		<>
-			<TechItem title="Javascript">
-				<SiJavascript title="" className="size-10" color={SiJavascriptHex} />
-			</TechItem>
-			<TechItem title="FFMPEG">
-				<SiFfmpeg title="" className="size-10" color={SiFfmpegHex} />
-			</TechItem>
-			<TechItem title="HTML">
-				<SiHtml5 title="" className="size-10" color={SiHtml5Hex} />
-			</TechItem>
-			<TechItem title="CSS">
-				<SiCss3 title="" className="size-10" color={SiCss3Hex} />
-			</TechItem>
-			<TechItem title="Tailwindcss">
-				<SiTailwindcss title="" className="size-10" color={SiTailwindcssHex} />
-			</TechItem>
-			<TechItem title="Sass">
-				<SiSass title="" className="size-10" color={SiSassHex} />
-			</TechItem>
-			<TechItem title="Typescript">
-				<SiTypescript title="" className="size-10" color={SiTypescriptHex} />
-			</TechItem>
-			<TechItem title="PHP">
-				<SiPhp title="" className="size-10" color={SiPhpHex} />
-			</TechItem>
-			<TechItem title="Node.js">
-				<SiNodedotjs title="" className="size-10" color={SiNodedotjsHex} />
-			</TechItem>
-			<TechItem title="MySQL">
-				<SiMysql title="" className="size-10" color={SiMysqlHex} />
-			</TechItem>
-			<TechItem title="MongoDB">
-				<SiMongodb title="" className="size-10" color={SiMongodbHex} />
-			</TechItem>
-			<TechItem title="Python">
-				<SiPython title="" className="size-10" color={SiPythonHex} />
-			</TechItem>
-			<TechItem title="Ren'Py">
-				<SiRenpy title="" className="size-10" color={SiRenpyHex} />
-			</TechItem>
-			<TechItem title="Next.js">
-				<SiNextdotjs title="" className="size-10" color={SiNextdotjsHex} />
-			</TechItem>
-			<TechItem title="React">
-				<SiReact title="" className="size-10" color={SiReactHex} />
-			</TechItem>
-			<TechItem title="Chrome Extensions">
-				<SiChromewebstore title="" className="size-10" color={SiChromewebstoreHex} />
-			</TechItem>
-			<TechItem title="Webpack">
-				<SiWebpack title="" className="size-10" color={SiWebpackHex} />
-			</TechItem>
-			<TechItem title="Figma">
-				<SiFigma title="" className="size-10" color={SiFigmaHex} />
-			</TechItem>
-			<TechItem title="Prisma">
-				<SiPrisma title="" className="size-10" color={SiPrismaHex} />
-			</TechItem>
-			<TechItem title="Express">
-				<SiExpress title="" className="size-10" color={SiExpressHex} />
-			</TechItem>
-			<TechItem title="NestJS">
-				<SiNestjs title="" className="size-10" color={SiNestjsHex} />
-			</TechItem>
-			<TechItem title="PostgreSQL">
-				<SiPostgresql title="" className="size-10" color={SiPostgresqlHex} />
-			</TechItem>
-			<TechItem title="Go">
-				<SiGo title="" className="size-10" color={SiGoHex} />
-			</TechItem>
-			<TechItem title="Docker">
-				<SiDocker title="" className="size-10" color={SiDockerHex} />
-			</TechItem>
-			<TechItem title="Redis">
-				<SiRedis title="" className="size-10" color={SiRedisHex} />
-			</TechItem>
+			{row1Items.map((item) => (
+				<IconItem key={item.label} {...item} />
+			))}
 		</>
 	);
 }
 
-export default Techstacks;
+export function TechRow2() {
+	return (
+		<>
+			{row2Items.map((item) => (
+				<IconItem key={item.label} {...item} />
+			))}
+		</>
+	);
+}
+
+export default function Techstacks() {
+	return (
+		<div className="flex flex-col gap-8">
+			<div className="flex items-center"><TechRow1 /></div>
+			<div className="flex items-center"><TechRow2 /></div>
+		</div>
+	);
+}

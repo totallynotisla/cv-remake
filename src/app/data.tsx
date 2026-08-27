@@ -45,6 +45,8 @@ import {
 	SiPostgresql,
 	SiPostgresqlHex,
 	SiGoHex,
+	SiYoutube,
+	SiYoutubeHex,
 	SiStrapi,
 	SiStrapiHex,
 } from "@icons-pack/react-simple-icons";
@@ -58,9 +60,11 @@ export type ProjectType = {
 	thumbnail: string;
 	gallery: string[];
 	status: Status;
+	cardStyle: "browser" | "icon" | "image";
 	Techstacks: Techstack[];
 	href: string;
 	detailHref: string;
+	featured?: boolean;
 	year?: string;
 };
 
@@ -74,6 +78,7 @@ type Techstack = {
 export const Data: ProjectType[] = [
 	{
 		name: "Website GMTI 2025",
+		featured: true,
 		description: "Website for GMTI 2025 of STIKOM BALI.",
 		longDescription:
 			"Website for GMTI 2025 of STIKOM BALI. I was coordinator of web development division and also one of the developer for frontend page who also manages the deployment process and devops",
@@ -101,9 +106,11 @@ export const Data: ProjectType[] = [
 		],
 		href: "PRIVATE",
 		detailHref: "gmti",
+		cardStyle: "browser",
 	},
 	{
 		name: "Website Fasttekno 2025 & 2026",
+		featured: true,
 		description: "Website for Fasttekno 2025 & 2026",
 		longDescription:
 			"I was previously a Web Developer for Fasttekno 2025 & 2026. I was responsible for developing the backend page and also manages the deployment process and devops. I'm currently the coordinator of web development division for Fasttekno 2026",
@@ -139,9 +146,11 @@ export const Data: ProjectType[] = [
 		],
 		href: "PRIVATE",
 		detailHref: "fasttekno",
+		cardStyle: "browser",
 	},
 	{
 		name: "Azari Villa",
+		featured: true,
 		description: "Azari Villa is a dynamic company profile featuring villa listing, booking, company profile, and management system.",
 		longDescription:
 			"Azari Villa is a dynamic company profile featuring villa listing, booking, company profile, and management system. I was responsible for developing the frontend page and also manages the CI process and deployment cycles.",
@@ -177,6 +186,7 @@ export const Data: ProjectType[] = [
 		],
 		href: "PRIVATE",
 		detailHref: "azari",
+		cardStyle: "browser",
 	},
 	{
 		name: "Kali Bali Properties",
@@ -215,6 +225,7 @@ export const Data: ProjectType[] = [
 		],
 		href: "PRIVATE",
 		detailHref: "kalibali",
+		cardStyle: "browser",
 	},
 	{
 		name: "Gerawana URL Shortener",
@@ -249,6 +260,7 @@ export const Data: ProjectType[] = [
 		],
 		href: "https://github.com/totallynotisla/gerawana-urlshort",
 		detailHref: "gerawana",
+		cardStyle: "browser",
 	},
 
 	{
@@ -292,6 +304,7 @@ export const Data: ProjectType[] = [
 		],
 		href: "https://github.com/totallynotisla/spriteweb",
 		detailHref: "spriteweb",
+		cardStyle: "browser",
 	},
 
 	{
@@ -304,6 +317,10 @@ export const Data: ProjectType[] = [
 		gallery: ["/assets/portfolio/ytblock/image.png"],
 		status: "archived",
 		Techstacks: [
+			{
+				name: "YouTube",
+				icon: <SiYoutube title="" className="size-6" color={SiYoutubeHex} />,
+			},
 			{
 				name: "Chrome Web Store",
 				icon: <SiChromewebstore title="" className="size-6" color={SiChromewebstoreHex} />,
@@ -319,6 +336,7 @@ export const Data: ProjectType[] = [
 		],
 		href: "https://github.com/totallynotisla/youtube-block-bypass-extension",
 		detailHref: "ytblock",
+		cardStyle: "icon",
 	},
 
 	{
@@ -342,6 +360,7 @@ export const Data: ProjectType[] = [
 		],
 		href: "PRIVATE",
 		detailHref: "zoku",
+		cardStyle: "image",
 	},
 
 	{
@@ -365,6 +384,7 @@ export const Data: ProjectType[] = [
 		],
 		href: "PRIVATE",
 		detailHref: "kan",
+		cardStyle: "image",
 	},
 
 	// {

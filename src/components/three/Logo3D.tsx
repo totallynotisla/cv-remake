@@ -82,11 +82,8 @@ export default function Logo3D({ className }: { className?: string }) {
       camera.updateProjectionMatrix();
 
       if (mesh) {
-        const visibleH = 0.828 * camera.position.z; // 2 * z * tan(fov/2), fov 45
-        const visibleW = visibleH * camera.aspect;
-        const narrow = width < 768;
-        baseX = narrow ? 0 : visibleW * 0.04;
-        baseY = narrow ? visibleH * 0.14 : 0;
+        baseX = 0;
+        baseY = 0;
         mesh.position.x = baseX;
         mesh.position.y = baseY;
       }

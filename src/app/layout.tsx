@@ -9,7 +9,7 @@ import CornerTab from "@/components/layout/CornerTab";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Reveal from "@/components/layout/Reveal";
 import Loader from "@/components/layout/Loader";
-import Footer from "@/components/master/Footer";
+import SiteFooter from "@/components/layout/SiteFooter";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
@@ -108,7 +108,7 @@ export default function RootLayout({
 					<CornerTab />
 					<Reveal />
 					{children}
-					<Footer />
+					<SiteFooter />
 				</SmoothScroll>
 			</body>
 		</html>

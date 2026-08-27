@@ -1,4 +1,4 @@
-import HomepageContents from "@/components/contents/HomepageContents";
+import HomepageContents from "@/components/contents/homepage";
 
 export default function Home() {
 	return <HomepageContents />;

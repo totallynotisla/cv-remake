@@ -1,6 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
 
+import { ArrowUpRight } from "lucide-react"
+
 import { cn } from "@/lib/utils"
 
 interface VideoWatchCardProps {
@@ -43,9 +45,9 @@ export default function VideoWatchCard({
         {href ? (
           <Link
             href={href}
-            className="font-mono text-[10px] font-medium uppercase tracking-[0.086em]"
+            className="font-mono text-[10px] font-medium uppercase tracking-[0.086em] inline-flex items-center gap-1"
           >
-            [WATCH] ↗
+            [WATCH] <ArrowUpRight className="size-3" />
           </Link>
         ) : null}
       </div>

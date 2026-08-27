@@ -23,13 +23,13 @@ export default function Loader() {
 	return (
 		<div
 			aria-hidden={done}
-			className={`fixed inset-0 z-[200] flex items-center justify-center bg-acid-lime transition-opacity duration-500 ${
+			className={`fixed inset-0 z-[200] flex items-center justify-center bg-pure-black transition-opacity duration-500 ${
 				done ? "opacity-0 pointer-events-none" : "opacity-100"
 			}`}
 		>
 			<div className="flex flex-col items-center gap-3">
-				<span className="font-display text-3xl text-obsidian animate-pulse">AN</span>
-				<span className="font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-obsidian/70">
+				<span className="font-display text-3xl text-bone-white animate-pulse">AN</span>
+				<span className="font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-bone-white/70">
 					LOADING
 				</span>
 			</div>

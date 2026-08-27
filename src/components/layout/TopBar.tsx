@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Logs } from "lucide-react";
+import { ArrowUpRight, Circle, Logs } from "lucide-react";
 import { Sheet, SheetContent, SheetFooter } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
 import TimeBadge from "./TimeBadge";
@@ -30,20 +30,20 @@ export default function TopBar() {
       <header
         className={`fixed top-0 inset-x-0 z-[100] py-6 transition-colors duration-300 ${
           scrolled
-            ? "bg-bone-white border-b border-pure-black/10 shadow-none"
-            : "bg-primary border-b-obsidian/50 border-b-2"
+            ? "bg-pure-black border-b border-bone-white/15"
+            : "bg-transparent"
         }`}
       >
         <div className="container grid grid-cols-[1fr_auto_1fr] items-center">
           <Link
             href="/"
-            className="justify-self-start font-mono text-[10px] font-semibold uppercase tracking-[0.109em] text-obsidian dark:text-bone-white"
+            className="justify-self-start font-mono text-[10px] font-semibold uppercase tracking-[0.109em] text-bone-white"
           >
             [TOTALLYNOTISLA]
           </Link>
 
-          <nav className="flex phone:hidden items-center gap-6 font-mono text-[11px] font-medium uppercase tracking-[0.086em] text-obsidian dark:text-bone-white">
-            <Link href="/projects">WORK ⊙</Link>
+          <nav className="flex phone:hidden items-center gap-6 font-mono text-[11px] font-medium uppercase tracking-[0.086em] text-bone-white">
+            <Link href="/projects" className="inline-flex items-center gap-1.5">WORK <Circle className="size-2 fill-current" /></Link>
             <Link href="/#about">ABOUT</Link>
             <Link href="/#contact">REACH OUT</Link>
           </nav>
@@ -52,13 +52,13 @@ export default function TopBar() {
             <TimeBadge />
             <Link
               href="/#contact"
-              className="inline-flex phone:hidden items-center gap-2 rounded-full bg-acid-lime text-obsidian border border-obsidian px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] hover:opacity-80 transition"
+              className="inline-flex phone:hidden items-center gap-2 rounded-[4px] bg-bone-white text-pure-black px-[28px] py-[23px] font-mono text-[14px] font-medium uppercase transition hover:opacity-70"
             >
-              BOOK A CALL ↗
+              BOOK A CALL <ArrowUpRight className="size-3.5" />
             </Link>
             <button
               onClick={() => setIsOpen(true)}
-              className="hidden phone:block text-obsidian dark:text-bone-white hover:opacity-65 transition"
+              className="hidden phone:block text-bone-white hover:opacity-65 transition"
               aria-label="Open menu"
             >
               <Logs className="size-6" />
@@ -68,10 +68,10 @@ export default function TopBar() {
       </header>
 
       <Sheet onOpenChange={setIsOpen} open={isOpen} defaultOpen={false}>
-        <SheetContent side="right" className="z-[101]">
+        <SheetContent side="right" className="z-[101] bg-pure-black text-bone-white">
           <div className="flex flex-col h-full pt-6 gap-4">
-            <Link className={linkClass} href="/projects">
-              WORK ⊙
+            <Link className={linkClass} href="/projects" >
+              WORK <Circle className="size-2 fill-current" />
             </Link>
             <Link className={linkClass} href="/#about">
               ABOUT
@@ -85,9 +85,9 @@ export default function TopBar() {
             <SheetFooter>
               <Link
                 href="/#contact"
-                className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian"
+                className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-bone-white"
               >
-                REACH OUT ↗
+                REACH OUT <ArrowUpRight className="size-3.5" />
               </Link>
             </SheetFooter>
           </div>

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import Image from "next/image";
 import TechItem from "@/components/master/TechItem";
 import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Gallery from "@/components/master/Gallery";
 import BracketTag from "@/components/design/BracketTag";
@@ -67,8 +68,8 @@ const ProjectDetail = ({ params }: { params: { detail: string } }) => {
 						</span>
 					) : (
 						<Button variant="outline" asChild>
-							<Link href={data.href} target="_blank">
-								OPEN ↗
+							<Link href={data.href} target="_blank" className="inline-flex items-center gap-1.5">
+								OPEN <ArrowUpRight className="size-4" />
 							</Link>
 						</Button>
 					)}

@@ -69,13 +69,7 @@ export default {
                 heading: ["48px", { lineHeight: "1", letterSpacing: "2.016px" }],
             },
             borderRadius: {
-                lg: "var(--radius)",
-                md: "calc(var(--radius) - 2px)",
-                sm: "calc(var(--radius) - 4px)",
-                ui: "4px",
-                image: "24px",
-                pill: "72px",
-                "pill-lg": "84px",
+                image: "30px",
             },
             spacing: {
                 "4": "4px",

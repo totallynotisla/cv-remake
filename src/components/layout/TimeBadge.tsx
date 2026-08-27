@@ -7,8 +7,8 @@ export default function TimeBadge() {
 
 	useEffect(() => {
 		const fmt = () =>
-			new Intl.DateTimeFormat("en-AU", {
-				timeZone: "Australia/Melbourne",
+			new Intl.DateTimeFormat("id-ID", {
+				timeZone: "Asia/Makassar",
 				hour: "numeric",
 				minute: "2-digit",
 				hour12: true,
@@ -19,8 +19,8 @@ export default function TimeBadge() {
 	}, []);
 
 	return (
-		<span className="bg-acid-lime text-obsidian rounded-full border border-obsidian px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">
-			MEL(AU) {time ?? "--:--"}
+		<span className="border border-bone-white/30 text-bone-white bg-transparent rounded-[4px] px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">
+			WITA(ID) {time ?? "--:--"}
 		</span>
 	);
 }

@@ -16,7 +16,7 @@ const HEADLINES: string[][] = [
 ];
 
 const HEADING_CLASS =
-  "font-display text-5xl uppercase leading-none tracking-[0.042em] text-obsidian";
+  "font-display text-5xl leading-none text-bone-white tracking-[-0.06em]";
 
 export default function HeroBlock() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -112,14 +112,14 @@ export default function HeroBlock() {
     <header
       ref={sectionRef}
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden px-4 bg-acid-lime"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden px-4 bg-pure-black"
     >
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(8,7,7,0.18) 1.5px, transparent 1.5px)",
+            "radial-gradient(rgba(255,255,255,0.08) 1.5px, transparent 1.5px)",
           backgroundSize: "26px 26px",
         }}
       />
@@ -131,12 +131,12 @@ export default function HeroBlock() {
           className="flex flex-wrap items-center justify-end gap-4 self-end"
           data-reveal
         >
-          <BracketTag>4+ YEARS</BracketTag>
-          <BracketTag>FULLSTACK</BracketTag>
-          <BracketTag>UI/UX</BracketTag>
+          <BracketTag className="text-bone-white/50">4+ YEARS</BracketTag>
+          <BracketTag className="text-bone-white/50">FULLSTACK</BracketTag>
+          <BracketTag className="text-bone-white/50">UI/UX</BracketTag>
         </div>
 
-        <div className="grid max-w-4xl">
+        <div className="grid max-w-4xl ml-12">
           {HEADLINES.map((lines, i) => {
             const heading =
               i === 0 ? (
@@ -176,7 +176,9 @@ export default function HeroBlock() {
         data-reveal
         data-reveal-delay="300"
       >
-        <ScrollIndicator />
+        <div className="text-bone-white">
+          <ScrollIndicator />
+        </div>
       </div>
     </header>
   );
