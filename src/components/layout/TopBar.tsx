@@ -52,7 +52,7 @@ export default function TopBar() {
             <TimeBadge />
             <Link
               href="/#contact"
-              className="inline-flex phone:hidden items-center gap-2 rounded-[4px] bg-bone-white text-pure-black px-[28px] py-[23px] font-mono text-[14px] font-medium uppercase transition hover:opacity-70"
+              className="inline-flex phone:hidden items-center gap-2 rounded-[4px] bg-bone-white text-pure-black px-[18px] py-[11px] font-mono text-[14px] font-medium uppercase transition hover:opacity-70"
             >
               BOOK A CALL <ArrowUpRight className="size-3.5" />
             </Link>

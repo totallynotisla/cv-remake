@@ -18,7 +18,7 @@ export const Slider = ({ children, className, options, fn }: SliderProps) => {
 	useEffect(() => {
 		if (sliderRef.current) {
 			const splide = new Splide(sliderRef.current, options);
-			splide.mount({ AutoScroll });
+			splide.mount(options.autoScroll ? { AutoScroll } : undefined);
 
 			fn?.(splide);
 

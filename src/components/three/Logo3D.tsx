@@ -25,7 +25,13 @@ const LOGO_WIDTH_FACTOR = 1.2;
 /** Camera distance → overall on-screen size. Closer (12) = bigger. */
 const CAMERA_Z = 20;
 
-export default function Logo3D({ className }: { className?: string }) {
+export default function Logo3D({
+  className,
+  color = "white",
+}: {
+  className?: string;
+  color?: "dark" | "white";
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -94,7 +100,9 @@ export default function Logo3D({ className }: { className?: string }) {
     resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
 
-    fetch("/assets/logo-cv.svg")
+    fetch(
+      color === "white" ? "/assets/logo-cv.svg" : "/assets/logo-cv-dark.svg",
+    )
       .then((res) => res.text())
       .then((text) => {
         if (disposed) return;
@@ -117,7 +125,7 @@ export default function Logo3D({ className }: { className?: string }) {
         geometry.center();
 
         material = new THREE.MeshPhysicalMaterial({
-          color: 0x0a0a0a,
+          color: color === "white" ? 0xffffff : 0x0a0a0a,
           metalness: 0.55,
           roughness: 0.28,
           clearcoat: 0.9,
@@ -172,14 +180,10 @@ export default function Logo3D({ className }: { className?: string }) {
       resizeObserver?.disconnect();
       geometry?.dispose();
       material?.dispose();
-      if (renderer) {
-        renderer.dispose();
-        if (renderer.domElement.parentNode === container) {
-          container.removeChild(renderer.domElement);
-        }
-      }
+      renderer?.dispose();
+      renderer?.domElement.remove();
     };
-  }, []);
+  }, [color]);
 
   return (
     <div

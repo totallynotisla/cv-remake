@@ -71,10 +71,9 @@ function IconItem({ icon: Icon, label }: IconEntry) {
 	return (
 		<span
 			title={label}
-			className="mr-14 shrink-0 inline-flex items-center gap-2 [&_svg]:size-8 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-200"
+			className="mr-14 shrink-0 inline-flex items-center [&_svg]:size-9 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-200"
 		>
-			<Icon title="" color="ffffff" />
-			<span className="text-sm font-mono text-bone-white/60">{label}</span>
+			<Icon title="" color="#ffffff" />
 		</span>
 	);
 }

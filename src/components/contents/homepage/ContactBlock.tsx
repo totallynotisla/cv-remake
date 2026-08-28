@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BracketTag from "@/components/design/BracketTag";
 import SectionHeading from "@/components/design/SectionHeading";
 import SocialLink from "@/components/design/SocialLink";
-import { Github, Instagram, Linkedin, MessagesSquare } from "lucide-react";
+import { ArrowUpRight, Github, Instagram, Linkedin, MessagesSquare } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -108,7 +108,7 @@ export default function ContactBlock() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-8 rounded-[4px] border border-pure-black bg-bone-white px-16 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian"
                 >
-                  {row.value} ↗
+                  {row.value} <ArrowUpRight size={14} />
                 </a>
               )}
             </div>

@@ -6,6 +6,12 @@ body {
     font-family: var(--font-sans);
 }
 
+html,
+body {
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
 @layer components {
     .container {
         @apply mx-auto px-4 max-w-[80rem];

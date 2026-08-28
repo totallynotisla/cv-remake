@@ -8,7 +8,12 @@ import Image from "next/image";
 import type { Splide } from "@splidejs/splide";
 import BracketTag from "@/components/design/BracketTag";
 import SectionHeading from "@/components/design/SectionHeading";
-import { Slider, SlideTrack, SliderItem, type SliderOptions } from "@/components/master/Slider";
+import {
+  Slider,
+  SlideTrack,
+  SliderItem,
+  type SliderOptions,
+} from "@/components/master/Slider";
 import { Data } from "@/app/data";
 import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
 
@@ -17,18 +22,20 @@ gsap.registerPlugin(ScrollTrigger);
 const featured = Data.filter((p) => p.featured);
 
 const SLIDER_OPTIONS: SliderOptions = {
-  type: "slide",
+  type: "loop",
   perPage: 1,
+  focus: "center",
   gap: "24px",
-  padding: { right: "18%" },
+  padding: { left: "18%", right: "18%" },
   arrows: false,
   pagination: false,
   drag: true,
+  autoplay: false,
   speed: 600,
   easing: "cubic-bezier(0.16, 1, 0.3, 1)",
   breakpoints: {
-    1024: { padding: { right: "12%" } },
-    768: { padding: { right: "8%" }, gap: "16px" },
+    1024: { padding: { left: "12%", right: "12%" } },
+    768: { padding: { left: "8%", right: "8%" }, gap: "16px" },
   },
 };
 
@@ -39,8 +46,14 @@ export default function FeaturedWorkBlock() {
 
   const options = useMemo(() => SLIDER_OPTIONS, []);
 
-  const handlePrev = useCallback(() => splideInstance?.go("<"), [splideInstance]);
-  const handleNext = useCallback(() => splideInstance?.go(">"), [splideInstance]);
+  const handlePrev = useCallback(
+    () => splideInstance?.go("<"),
+    [splideInstance],
+  );
+  const handleNext = useCallback(
+    () => splideInstance?.go(">"),
+    [splideInstance],
+  );
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -132,53 +145,58 @@ export default function FeaturedWorkBlock() {
           className="cursor-grab active:cursor-grabbing"
           fn={(splide) => {
             setSplideInstance(splide);
-            splide.on("move", (newIndex) => setActiveIndex(newIndex));
+            splide.on("moved", () => setActiveIndex(splide.index));
           }}
         >
           <SlideTrack stretch>
             {featured.map((project) => (
               <SliderItem key={project.detailHref} className="h-auto">
                 <article className="group flex h-full flex-col">
-                  {/* Image with overlay + status tag */}
                   <Link
                     href={`/projects/${project.detailHref}`}
-                    className="relative block aspect-[4/3] w-full overflow-hidden rounded-[30px] border border-pure-black/12 bg-fog md:aspect-video"
+                    className="relative block aspect-[16/9] w-full overflow-hidden rounded-md bg-fog md:aspect-video"
                   >
                     <Image
-                      src={project.image}
+                      src={project.thumbnail}
                       alt={project.name}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-500 brightness-90"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/0 to-obsidian/0" />
-                    <div className="absolute left-16 top-16">
+
+                    {/* Status tag top-right */}
+                    <div className="absolute right-16 top-16">
                       <BracketTag className="text-bone-white">
                         {project.status}
                       </BracketTag>
                     </div>
-                  </Link>
 
-                  {/* Text below */}
-                  <div className="flex flex-col gap-8 pt-16">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className="font-display text-heading-sm uppercase leading-none tracking-[0.042em] text-obsidian">
-                        {project.name}
-                      </span>
-                      {project.year && (
-                        <span className="font-mono text-[14px] font-medium uppercase tracking-[0.086em] text-fog">
-                          {project.year}
+                    {/* Text inside image, bottom */}
+                    <div className="absolute bottom-16 left-16 flex max-w-prose flex-col gap-8">
+                      <div className="flex items-baseline justify-between gap-4">
+                        <span className="text-3xl font-bold text-white leading-body line-clamp-2">
+                          {project.name}
                         </span>
-                      )}
+                        {project.year && (
+                          <span className="font-mono text-sm font-medium uppercase tracking-[0.086em] text-white">
+                            {project.year}
+                          </span>
+                        )}
+                      </div>
+                      <p className="font-sans text-body text-white leading-body line-clamp-2">
+                        {project.description}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-8">
+                        {project.Techstacks.slice(0, 3).map((t) => (
+                          <span
+                            key={t.name}
+                            className="inline-flex items-center rounded-pill border border-bone-white/30 bg-bone-white/10 px-12 py-4 font-mono text-[10px] font-semibold uppercase tracking-[0.086em] text-bone-white"
+                          >
+                            {t.name}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <p className="font-sans text-body text-obsidian/70 leading-body max-w-prose">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-8">
-                      {project.Techstacks.slice(0, 3).map((t) => (
-                        <BracketTag key={t.name}>{t.name}</BracketTag>
-                      ))}
-                    </div>
-                  </div>
+                  </Link>
                 </article>
               </SliderItem>
             ))}

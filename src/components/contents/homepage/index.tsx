@@ -2,8 +2,8 @@
 
 import HeroBlock from "@/components/contents/homepage/HeroBlock";
 import FeaturedWorkBlock from "@/components/contents/homepage/FeaturedWorkBlock";
-import TechstacksBlock from "@/components/contents/homepage/TechstacksBlock";
 import AboutBlock from "@/components/contents/homepage/AboutBlock";
+import JourneyBlock from "@/components/contents/homepage/JourneyBlock";
 import ContactBlock from "@/components/contents/homepage/ContactBlock";
 import FinalCTABlock from "@/components/contents/homepage/FinalCTABlock";
 
@@ -12,7 +12,7 @@ export default function HomepageContents() {
     <main>
       <HeroBlock />
       <FeaturedWorkBlock />
-      <TechstacksBlock />
+      <JourneyBlock />
       <AboutBlock />
       <ContactBlock />
       <FinalCTABlock />

@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import BracketTag from "@/components/design/BracketTag";
+import { ArrowUpRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,7 +28,7 @@ export default function FinalCTABlock() {
             trigger: ".cta-headline",
             start: "top 85%",
           },
-        }
+        },
       );
 
       gsap.fromTo(
@@ -43,7 +44,7 @@ export default function FinalCTABlock() {
             trigger: ".cta-action",
             start: "top 90%",
           },
-        }
+        },
       );
     }, sectionRef);
 
@@ -65,11 +66,11 @@ export default function FinalCTABlock() {
       {/* Headline */}
       <div
         aria-label="Have an Idea? Let's Make It Real."
-        className="cta-headline mb-48 flex flex-wrap justify-center gap-x-[0.35em] gap-y-0 overflow-hidden"
+        className="cta-headline mb-48 flex flex-wrap justify-center gap-x-[2em] gap-y-0 overflow-hidden"
       >
         {HEADLINE_WORDS.map((word) => (
           <span key={word} className="overflow-hidden">
-            <span className="cta-word block font-display text-heading uppercase leading-none tracking-[0.042em] text-bone-white md:text-[7vw]">
+            <span className="cta-word block font-display text-heading uppercase leading-[1.25] tracking-[0.042em] text-bone-white md:text-[7vw]">
               {word}
             </span>
           </span>
@@ -80,9 +81,9 @@ export default function FinalCTABlock() {
       <div className="cta-action flex flex-wrap items-center justify-center gap-16">
         <Link
           href="#contact"
-          className="rounded-[4px] bg-bone-white px-[28px] py-[20px] font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian transition-opacity hover:opacity-80"
+          className="inline-flex items-center gap-8 rounded-[4px] bg-bone-white px-[28px] py-[20px] font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian transition-opacity hover:opacity-80"
         >
-          Get in Touch ↗
+          Get in Touch <ArrowUpRight size={14} />
         </Link>
         <Link
           href="/projects"
