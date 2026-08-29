@@ -69,22 +69,24 @@ const N = JOURNEY.length;
 
 // ── color constants ───────────────────────────────────────────────────────────
 const C = {
-  full: "#080707",
+  full: "black",
   desc: "rgba(8,7,7,0.65)",
   meta: "rgba(8,7,7,0.50)",
-  dim: "rgba(8,7,7,0.18)",
-  dimBorder: "rgba(8,7,7,0.12)",
-  activeBadgeBg: "#080707",
+  dim: "rgba(8,7,7,0.35)",
+  dimBorder: "rgba(8,7,7,0.25)",
+  activeBadgeBg: "black",
   activeBadgeColor: "#F5F3EE",
   dimBadgeBg: "transparent",
-  dimBadgeColor: "rgba(8,7,7,0.25)",
-  dimBadgeBorder: "rgba(8,7,7,0.18)",
+  dimBadgeColor: "rgba(8,7,7,0.40)",
+  dimBadgeBorder: "rgba(8,7,7,0.30)",
 } as const;
 
 export default function JourneyBlock() {
   const sectionRef = useRef<HTMLElement>(null);
   const stickyPanelRef = useRef<HTMLDivElement>(null);
-  const spineRef = useRef<SVGLineElement>(null);
+  const spineRef = useRef<SVGPathElement>(null);
+  const circleRef = useRef<SVGCircleElement>(null);
+  const textContainerRef = useRef<HTMLDivElement>(null);
   const rowsRef = useRef<(HTMLElement | null)[]>([]);
   const [focusIndex, setFocusIndex] = useState(0);
   const focusRef = useRef(0);
@@ -94,7 +96,7 @@ export default function JourneyBlock() {
     if (!panel) return;
 
     const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     const ctx = gsap.context(() => {
@@ -109,7 +111,7 @@ export default function JourneyBlock() {
           stagger: 0.1,
           ease: "power3.out",
           scrollTrigger: { trigger: ".jb-intro", start: "top 82%" },
-        }
+        },
       );
 
       if (reducedMotion) {
@@ -126,7 +128,32 @@ export default function JourneyBlock() {
         initRowState(row, i === 0);
       });
 
-      // ── spine draw, scrubbed ────────────────────────────────────
+      // ── timeline & pin + index tracker ─────────────────────────────────────
+      const drawRatio = N / (N + 2);
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: panel,
+          start: "top top",
+          end: `+=${(N + 2) * 100}%`,
+          pin: true,
+          anticipatePin: 1,
+          scrub: 1,
+          onUpdate(self) {
+            const drawProgress = Math.min(self.progress / drawRatio, 1);
+            const idx = Math.min(Math.floor(drawProgress * N), N - 1);
+            if (idx === focusRef.current) return;
+            focusRef.current = idx;
+            rowsRef.current.forEach((row, i) => {
+              if (!row) return;
+              const state = i < idx ? "past" : i === idx ? "active" : "future";
+              setRowState(row, state);
+            });
+            setFocusIndex(idx);
+          },
+        },
+      });
+
       if (spineRef.current) {
         const spineEl = spineRef.current;
         const len = spineEl.getTotalLength ? spineEl.getTotalLength() : 100;
@@ -134,37 +161,33 @@ export default function JourneyBlock() {
           strokeDasharray: len,
           strokeDashoffset: len,
         });
-        gsap.to(spineEl, {
+
+        tl.to(spineEl, {
           strokeDashoffset: 0,
           ease: "none",
-          scrollTrigger: {
-            trigger: panel,
-            start: "top top",
-            end: `+=${N * 100}%`,
-            scrub: 1,
-          },
+          duration: N,
         });
       }
 
-      // ── pin + index tracker ─────────────────────────────────────
-      ScrollTrigger.create({
-        trigger: panel,
-        start: "top top",
-        end: `+=${N * 100}%`,
-        pin: true,
-        anticipatePin: 1,
-        onUpdate(self) {
-          const idx = Math.min(Math.floor(self.progress * N), N - 1);
-          if (idx === focusRef.current) return;
-          focusRef.current = idx;
-          rowsRef.current.forEach((row, i) => {
-            if (!row) return;
-            const state = i < idx ? "past" : i === idx ? "active" : "future";
-            setRowState(row, state);
-          });
-          setFocusIndex(idx);
-        },
-      });
+      if (circleRef.current) {
+        tl.to(circleRef.current, {
+          attr: { r: 3000 },
+          duration: 2,
+          ease: "power2.in",
+        });
+      }
+
+      if (textContainerRef.current) {
+        tl.to(
+          textContainerRef.current,
+          {
+            autoAlpha: 0,
+            duration: 1.5,
+            ease: "power2.in",
+          },
+          "<",
+        );
+      }
     }, sectionRef);
 
     return () => {
@@ -177,7 +200,7 @@ export default function JourneyBlock() {
       ref={sectionRef}
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative bg-bone-white text-obsidian"
+      className="relative bg-bone-white text-black"
     >
       {/* ── top bar ── */}
       <div className="border-y border-obsidian/10">
@@ -230,33 +253,44 @@ export default function JourneyBlock() {
       >
         {/* ── center spine — positioned at 62% of content width ── */}
         <div
-          className="container pointer-events-none absolute inset-y-0 left-0 right-0 z-0 hidden md:block px-4 md:px-10"
+          className="pointer-events-none container absolute inset-y-0 top-[1.5rem] left-0 right-0 z-0 hidden md:block px-4 md:px-10"
           aria-hidden
         >
           <div className="relative h-full w-full">
-            <div className="absolute inset-y-0" style={{ left: "62%" }}>
+            <div className="absolute inset-0 scale-110">
               <svg
-                className="h-full w-[2px]"
-                viewBox="0 0 2 100"
+                className="h-auto w-full text-obsidian/45 overflow-visible"
+                viewBox="-50 0 1280 1600"
                 preserveAspectRatio="none"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
               >
-                <line
+                <path
                   ref={spineRef}
-                  x1="1"
-                  y1="0"
-                  x2="1"
-                  y2="100"
+                  d="M 662 1 C 654 120 660 260 705 330 C 740 380 820 415 925 395 C 1010 380 1085 300 1060 200 C 1030 90 870 120 800 180 C 700 265 570 380 440 428 C 300 480 10 440 5 300 C 0 180 200 170 350 215 C 490 260 550 400 660 515 C 740 600 880 570 870 480 C 860 410 700 410 640 460 C 580 510 610 630 670 720 C 730 810 730 870 655 930 C 590 980 640 1050 710 1140 C 760 1200 755 1300 725 1370 C 695 1440 675 1500 645 1556"
                   stroke="currentColor"
-                  strokeWidth="1.5"
+                  strokeWidth="25"
                   strokeLinecap="round"
-                  className="text-obsidian/30"
+                  strokeLinejoin="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <circle
+                  className="z-20"
+                  ref={circleRef}
+                  cx="645"
+                  cy="1556"
+                  r="0"
+                  fill="#000000"
                 />
               </svg>
             </div>
           </div>
         </div>
 
-        <div className="relative z-10 flex h-screen flex-col justify-start pt-[30vh]">
+        <div
+          ref={textContainerRef}
+          className="relative z-10 flex h-screen flex-col justify-start pt-[30vh]"
+        >
           {/* list */}
           <div role="list" aria-label="Career journey">
             {JOURNEY.map((entry, i) => (
@@ -273,37 +307,34 @@ export default function JourneyBlock() {
                 <div className="container px-4 md:px-10">
                   {/* two-column layout: name left of spine, badge on spine, meta+desc right */}
                   <div className="grid grid-cols-1 md:grid-cols-[62fr_auto_38fr] md:items-center md:gap-0">
-                  {/* left: role name — right-aligned */}
-                  <div className="jb-left overflow-hidden pr-6 md:text-right">
-                    <h3 className="jb-role font-display text-[clamp(1.6rem,2.8vw,3rem)] leading-[0.9] tracking-[-0.055em]">
-                      {entry.role.join(" ")}
-                    </h3>
-                    <p className="jb-org mt-2 font-mono text-caption uppercase tracking-[0.086em]">
-                      {entry.org} · {entry.year}
-                    </p>
-                  </div>
-
-                  {/* center: numbered badge — sits on spine */}
-                  <div className="hidden md:flex md:items-center md:justify-center md:px-0">
-                    <div
-                      className="jb-badge relative z-10 flex h-8 w-8 shrink-0 items-center justify-center border font-mono text-[11px] font-semibold tabular-nums tracking-[0.04em]"
-                      style={{ borderRadius: "2px" }}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </div>
-                  </div>
-                  {/* right: tag + description */}
-                  <div className="jb-right overflow-hidden pl-0 md:pl-6">
-                    <div className="mt-4 md:mt-0">
-                      <span className="jb-tag inline-block rounded-[3px] border px-2.5 py-0.5 font-mono text-caption uppercase tracking-[0.086em]">
-                        {TYPE_LABEL[entry.type]}
-                      </span>
-                      <p className="jb-desc mt-3 max-w-xs font-sans text-[14px] leading-[1.55] md:text-[15px]">
-                        {entry.description}
+                    {/* left: role name — right-aligned */}
+                    <div className="jb-left overflow-hidden pr-6 md:text-right">
+                      <h3 className="jb-role font-display text-[clamp(1.6rem,2.8vw,3rem)] leading-[0.9] tracking-[-0.055em]">
+                        {entry.role.join(" ")}
+                      </h3>
+                      <p className="jb-org mt-2 font-mono text-caption uppercase tracking-[0.086em]">
+                        {entry.org} · {entry.year}
                       </p>
                     </div>
+
+                    {/* center: numbered badge — sits on spine */}
+                    <div className="hidden md:flex md:items-center md:justify-center md:px-0 min-w-[40px]">
+                      <div className="jb-badge relative z-10 flex size-[25px] shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-semibold tabular-nums aspect-square">
+                        {String(i + 1).padStart(2, "0")}
+                      </div>
+                    </div>
+                    {/* right: tag + description */}
+                    <div className="jb-right overflow-hidden pl-0 md:pl-6">
+                      <div className="mt-4 md:mt-0">
+                        <span className="jb-tag inline-block rounded-[3px] border px-2.5 py-0.5 font-mono text-caption uppercase tracking-[0.086em]">
+                          {TYPE_LABEL[entry.type]}
+                        </span>
+                        <p className="jb-desc mt-3 max-w-xs font-sans text-[14px] leading-[1.55] md:text-[15px]">
+                          {entry.description}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
                 </div>
               </article>
             ))}
@@ -391,7 +422,7 @@ function setRowState(row: HTMLElement, state: RowState) {
 
 function initRowState(row: HTMLElement, isFirst: boolean) {
   const state: RowState = isFirst ? "active" : "future";
-  
+
   const leftEl = row.querySelector<HTMLElement>(".jb-left");
   const rightEl = row.querySelector<HTMLElement>(".jb-right");
   const roleEl = row.querySelector<HTMLElement>(".jb-role");
@@ -399,14 +430,14 @@ function initRowState(row: HTMLElement, isFirst: boolean) {
   const badgeEl = row.querySelector<HTMLElement>(".jb-badge");
 
   gsap.set(row, {
-    paddingTop: state === "past" ? "1rem" : "2rem",
-    paddingBottom: state === "past" ? "1rem" : "2rem",
+    paddingTop: "2rem",
+    paddingBottom: "2rem",
   });
 
   if (leftEl) {
     gsap.set(leftEl, {
-      height: state === "past" ? 0 : "auto",
-      autoAlpha: state === "past" ? 0 : 1,
+      height: "auto",
+      autoAlpha: 1,
     });
   }
   if (rightEl) {
@@ -417,7 +448,7 @@ function initRowState(row: HTMLElement, isFirst: boolean) {
   }
   if (roleEl) gsap.set(roleEl, { color: state === "active" ? C.full : C.dim });
   if (orgEl) gsap.set(orgEl, { color: state === "active" ? C.meta : C.dim });
-  
+
   if (badgeEl) {
     gsap.set(badgeEl, {
       backgroundColor: state === "active" ? C.activeBadgeBg : C.dimBadgeBg,
