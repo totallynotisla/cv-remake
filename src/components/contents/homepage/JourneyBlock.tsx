@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,7 +10,7 @@ type EntryType = "work" | "education" | "milestone";
 
 type JourneyEntry = {
   year: string;
-  role: string[];   // split lines for display stacking
+  role: string[];
   org: string;
   type: EntryType;
   description: string;
@@ -66,290 +65,364 @@ const TYPE_LABEL: Record<EntryType, string> = {
   milestone: "Milestone",
 };
 
-// ─── SPINE COLUMN ─────────────────────────────────────────────────────────────
-// Grid: [1fr  80px  1fr] — the 80px center column's mid is mathematically at
-// left: 50% of the padded container, regardless of px-6/px-10 gutter.
-// SVG is set left:50% so spine and badge column always coincide.
+const N = JOURNEY.length;
+
+// ── color constants ───────────────────────────────────────────────────────────
+const C = {
+  full: "#080707",
+  desc: "rgba(8,7,7,0.65)",
+  meta: "rgba(8,7,7,0.50)",
+  dim: "rgba(8,7,7,0.18)",
+  dimBorder: "rgba(8,7,7,0.12)",
+  activeBadgeBg: "#080707",
+  activeBadgeColor: "#F5F3EE",
+  dimBadgeBg: "transparent",
+  dimBadgeColor: "rgba(8,7,7,0.25)",
+  dimBadgeBorder: "rgba(8,7,7,0.18)",
+} as const;
 
 export default function JourneyBlock() {
   const sectionRef = useRef<HTMLElement>(null);
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const spineRef = useRef<SVGPathElement>(null);
+  const stickyPanelRef = useRef<HTMLDivElement>(null);
+  const spineRef = useRef<SVGLineElement>(null);
+  const rowsRef = useRef<(HTMLElement | null)[]>([]);
   const [focusIndex, setFocusIndex] = useState(0);
+  const focusRef = useRef(0);
 
   useEffect(() => {
+    const panel = stickyPanelRef.current;
+    if (!panel) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     const ctx = gsap.context(() => {
-      // ── Section header entrance ──────────────────────────────────────────
+      // ── intro fade-up ───────────────────────────────────────────
       gsap.fromTo(
-        ".jb-header",
-        { yPercent: 12, autoAlpha: 0 },
+        ".jb-intro > *",
+        { autoAlpha: 0, y: 24 },
         {
-          yPercent: 0,
           autoAlpha: 1,
-          duration: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.1,
           ease: "power3.out",
-          scrollTrigger: { trigger: ".jb-header", start: "top 85%" },
-        },
+          scrollTrigger: { trigger: ".jb-intro", start: "top 82%" },
+        }
       );
 
-      // ── Spine draw on scroll ─────────────────────────────────────────────
-      // Placeholder: strokeDashoffset scrub. When GSAP DrawSVG Club plugin is
-      // added, replace with:
-      //   gsap.fromTo(spineRef.current, { drawSVG: "0%" }, { drawSVG: "100%",
-      //     ease: "none", scrollTrigger: { trigger: timelineRef.current,
-      //     start: "top 60%", end: "bottom 70%", scrub: 1.5 } })
+      if (reducedMotion) {
+        // show all rows in full opacity
+        rowsRef.current.forEach((row) => {
+          if (row) initRowState(row, true);
+        });
+        return;
+      }
+
+      // ── initial state ───────────────────────────────────────────
+      rowsRef.current.forEach((row, i) => {
+        if (!row) return;
+        initRowState(row, i === 0);
+      });
+
+      // ── spine draw, scrubbed ────────────────────────────────────
       if (spineRef.current) {
-        const len = spineRef.current.getTotalLength();
-        gsap.set(spineRef.current, {
+        const spineEl = spineRef.current;
+        const len = spineEl.getTotalLength ? spineEl.getTotalLength() : 100;
+        gsap.set(spineEl, {
           strokeDasharray: len,
           strokeDashoffset: len,
         });
-        gsap.to(spineRef.current, {
+        gsap.to(spineEl, {
           strokeDashoffset: 0,
           ease: "none",
           scrollTrigger: {
-            trigger: timelineRef.current,
-            start: "top 60%",
-            end: "bottom 70%",
-            scrub: 1.5,
+            trigger: panel,
+            start: "top top",
+            end: `+=${N * 100}%`,
+            scrub: 1,
           },
         });
       }
 
-      // ── Row entrance ─────────────────────────────────────────────────────
-      gsap.fromTo(
-        ".jb-row",
-        { autoAlpha: 0, yPercent: 6 },
-        {
-          autoAlpha: 1,
-          yPercent: 0,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: timelineRef.current,
-            start: "top 78%",
-          },
+      // ── pin + index tracker ─────────────────────────────────────
+      ScrollTrigger.create({
+        trigger: panel,
+        start: "top top",
+        end: `+=${N * 100}%`,
+        pin: true,
+        anticipatePin: 1,
+        onUpdate(self) {
+          const idx = Math.min(Math.floor(self.progress * N), N - 1);
+          if (idx === focusRef.current) return;
+          focusRef.current = idx;
+          rowsRef.current.forEach((row, i) => {
+            if (!row) return;
+            const state = i < idx ? "past" : i === idx ? "active" : "future";
+            setRowState(row, state);
+          });
+          setFocusIndex(idx);
         },
-      );
-
-      // ── Per-entry active focus tracking ──────────────────────────────────
-      const rows = gsap.utils.toArray<HTMLElement>(".jb-row");
-      rows.forEach((row, i) => {
-        ScrollTrigger.create({
-          trigger: row,
-          start: "top 58%",
-          end: "bottom 58%",
-          onEnter: () => {
-            rows.forEach((r) => r.classList.remove("is-active"));
-            row.classList.add("is-active");
-            setFocusIndex(i);
-          },
-          onEnterBack: () => {
-            rows.forEach((r) => r.classList.remove("is-active"));
-            row.classList.add("is-active");
-            setFocusIndex(i);
-          },
-        });
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="journey"
-      className="relative bg-bone-white"
+      aria-labelledby="journey-heading"
+      className="relative bg-bone-white text-obsidian"
     >
-      {/* ── Sticky meta bar ─────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-20 border-b border-obsidian/8 bg-bone-white/90 backdrop-blur-sm">
-        <div className="grid grid-cols-[1fr_80px_1fr] px-6 py-[14px] md:px-10">
-          {/* Left: section id */}
-          <div className="flex items-center gap-10">
-            <span className="font-mono text-caption font-semibold uppercase tracking-[0.086em] text-obsidian">
-              04
-            </span>
-            <span className="font-mono text-caption text-obsidian/20">/</span>
-            <span className="font-mono text-caption uppercase tracking-[0.086em] text-obsidian/40">
-              Journey
-            </span>
+      {/* ── top bar ── */}
+      <div className="border-y border-obsidian/10">
+        <div className="container grid grid-cols-[1fr_auto] items-center px-4 py-4 md:grid-cols-[1fr_auto_1fr] md:px-10">
+          <div className="flex items-center gap-4 font-mono text-caption uppercase tracking-[0.086em]">
+            <span className="font-semibold">04</span>
+            <span className="text-obsidian/20">/</span>
+            <span className="text-obsidian/45">Journey</span>
           </div>
-
-          {/* Center: spine hairline continuation */}
-          <div className="relative">
-            <div className="absolute inset-x-1/2 top-0 bottom-0 w-px bg-obsidian/10" />
-          </div>
-
-          {/* Right: focus counter */}
-          <div className="flex items-center justify-end gap-10">
-            <span className="hidden sm:block font-mono text-caption uppercase tracking-[0.086em] text-obsidian/25">
-              In Focus
-            </span>
-            <span className="font-mono text-caption text-obsidian/40 tabular-nums">
-              {String(focusIndex + 1).padStart(2, "0")}&nbsp;/&nbsp;
-              {String(JOURNEY.length).padStart(2, "0")}
+          <span className="hidden text-center font-mono text-caption uppercase tracking-[0.086em] text-obsidian/30 md:block">
+            Selected moments
+          </span>
+          <div className="flex items-center justify-end gap-4 font-mono text-caption uppercase tracking-[0.086em] text-obsidian/45">
+            <span className="hidden sm:inline">In focus</span>
+            <span className="tabular-nums">
+              {String(focusIndex + 1).padStart(2, "0")} /{" "}
+              {String(N).padStart(2, "0")}
             </span>
           </div>
         </div>
       </div>
 
-      {/* ── Section header ──────────────────────────────────────────────── */}
-      <div className="jb-header grid grid-cols-[1fr_80px_1fr] px-6 md:px-10 pt-[4rem] pb-[3rem] border-b border-obsidian/8">
-        {/* Left: big heading */}
-        <div className="pr-10 flex flex-col justify-end">
-          <h2 className="font-display text-[clamp(2.6rem,4.5vw,5rem)] leading-[0.92] tracking-[-0.04em] text-obsidian uppercase">
-            The Road<br className="hidden md:block" /> So Far
-          </h2>
-        </div>
-
-        {/* Center: spine hairline */}
-        <div className="relative">
-          <div className="absolute inset-x-1/2 top-0 bottom-0 w-px bg-obsidian/10" />
-        </div>
-
-        {/* Right: sub text */}
-        <div className="pl-10 flex items-end">
-          <p className="font-sans text-body text-obsidian/45 leading-[1.55] max-w-[20rem]">
+      {/* ── intro ── */}
+      <div className="container px-4 pt-20 md:px-10 md:pt-32 lg:pt-40">
+        <div className="jb-intro grid gap-10 border-b border-obsidian/10 pb-16 md:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] md:items-end md:gap-16 md:pb-24">
+          <div>
+            <p className="mb-6 font-mono text-caption font-semibold uppercase tracking-[0.086em] text-obsidian/45">
+              Experience / 2020 — 2024
+            </p>
+            <h2
+              id="journey-heading"
+              className="max-w-4xl font-display text-[clamp(3.5rem,9vw,9rem)] leading-[0.82] tracking-[-0.07em]"
+            >
+              The road
+              <br />
+              so far.
+            </h2>
+          </div>
+          <p className="max-w-[22rem] font-sans text-[15px] leading-[1.55] text-obsidian/55 md:pb-1 md:text-body">
             A timeline of roles, projects, and turning points that shaped the
-            way I build.
+            way I build — from first principles to working systems.
           </p>
         </div>
       </div>
 
-      {/* ── Timeline ────────────────────────────────────────────────────── */}
-      <div ref={timelineRef} className="relative">
-
-        {/* SVG spine — positioned at left:50% (aligns with grid center col).
-            Ready for GSAP DrawSVG: swap strokeDashoffset block with drawSVG. */}
-        <svg
-          className="absolute top-0 left-1/2 -translate-x-1/2 h-full w-[2px] pointer-events-none"
-          viewBox="0 0 2 1000"
-          preserveAspectRatio="none"
+      {/* ── sticky panel ── */}
+      <div
+        ref={stickyPanelRef}
+        className="relative min-h-screen overflow-hidden"
+      >
+        {/* ── center spine — positioned at 62% of content width ── */}
+        <div
+          className="container pointer-events-none absolute inset-y-0 left-0 right-0 z-0 hidden md:block px-4 md:px-10"
           aria-hidden
         >
-          <path
-            ref={spineRef}
-            d="M1 0 L1 1000"
-            stroke="#080707"
-            strokeWidth="1"
-            strokeOpacity="0.12"
-            fill="none"
-            strokeLinecap="round"
-          />
-        </svg>
-
-        {/* Desktop timeline rows */}
-        {JOURNEY.map((entry, i) => (
-          <div
-            key={i}
-            data-index={i}
-            className={cn(
-              "jb-row group",
-              "grid grid-cols-[1fr_80px_1fr]",
-              "border-b border-obsidian/8",
-              i === 0 && "is-active",
-            )}
-          >
-            {/* Left col: role + org ← right-aligned toward spine */}
-            <div className="px-6 md:px-10 py-[3.5rem] flex flex-col justify-center items-end text-right gap-8">
-              {/* Role — dims when inactive */}
-              <h3
-                className={cn(
-                  "font-display leading-[0.92] tracking-[-0.04em] uppercase",
-                  "text-[clamp(1.75rem,2.8vw,2.8rem)]",
-                  "text-obsidian/18 group-[.is-active]:text-obsidian",
-                  "transition-colors duration-500",
-                )}
+          <div className="relative h-full w-full">
+            <div className="absolute inset-y-0" style={{ left: "62%" }}>
+              <svg
+                className="h-full w-[2px]"
+                viewBox="0 0 2 100"
+                preserveAspectRatio="none"
               >
-                {entry.role.map((line, j) => (
-                  <span key={j} className="block">
-                    {line}
-                  </span>
-                ))}
-              </h3>
-
-              {/* Org */}
-              <span
-                className={cn(
-                  "font-mono text-caption uppercase tracking-[0.086em]",
-                  "text-obsidian/15 group-[.is-active]:text-obsidian/38",
-                  "transition-colors duration-500",
-                )}
-              >
-                {entry.org}
-              </span>
-            </div>
-
-            {/* Center col: year badge — sits on spine */}
-            <div className="relative flex items-center justify-center">
-              {/* Spine hairline through this cell */}
-              <div className="absolute inset-x-1/2 top-0 bottom-0 w-px bg-obsidian/10" />
-
-              {/* Year badge */}
-              <div
-                className={cn(
-                  "relative z-10",
-                  "flex items-center justify-center",
-                  "h-[22px] px-8 rounded-[3px]",
-                  "font-mono text-[10px] font-semibold uppercase tracking-[0.086em]",
-                  "border transition-all duration-300",
-                  // inactive
-                  "bg-bone-white border-obsidian/18 text-obsidian/28",
-                  // active
-                  "group-[.is-active]:bg-obsidian group-[.is-active]:border-obsidian group-[.is-active]:text-bone-white",
-                )}
-              >
-                {entry.year}
-              </div>
-            </div>
-
-            {/* Right col: description + type tag */}
-            <div className="px-6 md:px-10 py-[3.5rem] flex flex-col justify-center gap-16">
-              <p
-                className={cn(
-                  "font-sans text-body leading-[1.55] max-w-xs",
-                  "text-obsidian/22 group-[.is-active]:text-obsidian/65",
-                  "transition-colors duration-500",
-                )}
-              >
-                {entry.description}
-              </p>
-              <span
-                className={cn(
-                  "self-start font-mono text-caption uppercase tracking-[0.086em]",
-                  "border rounded-[3px] px-8 py-[3px]",
-                  "border-obsidian/10 text-obsidian/20",
-                  "group-[.is-active]:border-obsidian/22 group-[.is-active]:text-obsidian/38",
-                  "transition-colors duration-500",
-                )}
-              >
-                {TYPE_LABEL[entry.type]}
-              </span>
+                <line
+                  ref={spineRef}
+                  x1="1"
+                  y1="0"
+                  x2="1"
+                  y2="100"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  className="text-obsidian/30"
+                />
+              </svg>
             </div>
           </div>
-        ))}
+        </div>
 
-        {/* Origin cap */}
-        <div className="grid grid-cols-[1fr_80px_1fr] px-6 md:px-10 py-20">
-          <div />
-          <div className="relative flex items-center justify-center">
-            <div className="absolute inset-x-1/2 top-0 bottom-1/2 w-px bg-obsidian/10" />
-            <div className="relative z-10 w-[10px] h-[10px] rounded-full border border-obsidian/25 bg-bone-white" />
+        <div className="relative z-10 flex h-screen flex-col justify-start pt-[30vh]">
+          {/* list */}
+          <div role="list" aria-label="Career journey">
+            {JOURNEY.map((entry, i) => (
+              <article
+                key={entry.year}
+                ref={(row) => {
+                  rowsRef.current[i] = row;
+                }}
+                data-index={i}
+                role="listitem"
+                aria-current={i === focusIndex ? "step" : undefined}
+                className="jb-row relative border-b border-obsidian/10 py-6 md:py-8"
+              >
+                <div className="container px-4 md:px-10">
+                  {/* two-column layout: name left of spine, badge on spine, meta+desc right */}
+                  <div className="grid grid-cols-1 md:grid-cols-[62fr_auto_38fr] md:items-center md:gap-0">
+                  {/* left: role name — right-aligned */}
+                  <div className="jb-left overflow-hidden pr-6 md:text-right">
+                    <h3 className="jb-role font-display text-[clamp(1.6rem,2.8vw,3rem)] leading-[0.9] tracking-[-0.055em]">
+                      {entry.role.join(" ")}
+                    </h3>
+                    <p className="jb-org mt-2 font-mono text-caption uppercase tracking-[0.086em]">
+                      {entry.org} · {entry.year}
+                    </p>
+                  </div>
+
+                  {/* center: numbered badge — sits on spine */}
+                  <div className="hidden md:flex md:items-center md:justify-center md:px-0">
+                    <div
+                      className="jb-badge relative z-10 flex h-8 w-8 shrink-0 items-center justify-center border font-mono text-[11px] font-semibold tabular-nums tracking-[0.04em]"
+                      style={{ borderRadius: "2px" }}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </div>
+                  </div>
+                  {/* right: tag + description */}
+                  <div className="jb-right overflow-hidden pl-0 md:pl-6">
+                    <div className="mt-4 md:mt-0">
+                      <span className="jb-tag inline-block rounded-[3px] border px-2.5 py-0.5 font-mono text-caption uppercase tracking-[0.086em]">
+                        {TYPE_LABEL[entry.type]}
+                      </span>
+                      <p className="jb-desc mt-3 max-w-xs font-sans text-[14px] leading-[1.55] md:text-[15px]">
+                        {entry.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </article>
+            ))}
           </div>
-          <div className="pl-10 flex items-center">
-            <span className="font-mono text-caption uppercase tracking-[0.086em] text-obsidian/20">
-              The beginning
-            </span>
+
+          <div className="mt-auto border-t border-obsidian/10">
+            <div className="container flex items-center justify-between px-4 py-6 font-mono text-caption uppercase tracking-[0.086em] text-obsidian/30 md:px-10">
+              <span>Still building</span>
+              <span aria-hidden>↘</span>
+            </div>
           </div>
         </div>
       </div>
-
-      {/* ── Mobile fallback — stacked single-col list ─────────────────────
-          Hidden on md+ where the grid layout is used.                       */}
-      {/* Mobile is handled by the same grid since grid-cols are always present;
-          text wraps naturally on small screens. No separate block needed.   */}
     </section>
   );
+}
+
+// ── row state: animated transition ───────────────────────────────────────────
+
+type RowState = "past" | "active" | "future";
+
+function setRowState(row: HTMLElement, state: RowState) {
+  const dur = 0.5;
+  const ease = "power3.out";
+
+  const leftEl = row.querySelector<HTMLElement>(".jb-left");
+  const rightEl = row.querySelector<HTMLElement>(".jb-right");
+  const roleEl = row.querySelector<HTMLElement>(".jb-role");
+  const orgEl = row.querySelector<HTMLElement>(".jb-org");
+  const badgeEl = row.querySelector<HTMLElement>(".jb-badge");
+
+  gsap.to(row, {
+    paddingTop: state === "past" ? "1rem" : "2rem",
+    paddingBottom: state === "past" ? "1rem" : "2rem",
+    duration: dur,
+    ease,
+  });
+
+  if (leftEl) {
+    gsap.to(leftEl, {
+      height: state === "past" ? 0 : "auto",
+      autoAlpha: state === "past" ? 0 : 1,
+      duration: dur,
+      ease,
+    });
+  }
+
+  if (rightEl) {
+    gsap.to(rightEl, {
+      height: state === "active" ? "auto" : 0,
+      autoAlpha: state === "active" ? 1 : 0,
+      duration: dur,
+      ease,
+    });
+  }
+
+  if (roleEl) {
+    gsap.to(roleEl, {
+      color: state === "active" ? C.full : C.dim,
+      duration: dur,
+      ease,
+    });
+  }
+
+  if (orgEl) {
+    gsap.to(orgEl, {
+      color: state === "active" ? C.meta : C.dim,
+      duration: dur,
+      ease,
+    });
+  }
+
+  if (badgeEl) {
+    gsap.to(badgeEl, {
+      backgroundColor: state === "active" ? C.activeBadgeBg : C.dimBadgeBg,
+      color: state === "active" ? C.activeBadgeColor : C.dimBadgeColor,
+      borderColor: state === "active" ? C.activeBadgeBg : C.dimBadgeBorder,
+      duration: dur,
+      ease,
+    });
+  }
+}
+
+// ── initial state: instant, no tween ─────────────────────────────────────────
+
+function initRowState(row: HTMLElement, isFirst: boolean) {
+  const state: RowState = isFirst ? "active" : "future";
+  
+  const leftEl = row.querySelector<HTMLElement>(".jb-left");
+  const rightEl = row.querySelector<HTMLElement>(".jb-right");
+  const roleEl = row.querySelector<HTMLElement>(".jb-role");
+  const orgEl = row.querySelector<HTMLElement>(".jb-org");
+  const badgeEl = row.querySelector<HTMLElement>(".jb-badge");
+
+  gsap.set(row, {
+    paddingTop: state === "past" ? "1rem" : "2rem",
+    paddingBottom: state === "past" ? "1rem" : "2rem",
+  });
+
+  if (leftEl) {
+    gsap.set(leftEl, {
+      height: state === "past" ? 0 : "auto",
+      autoAlpha: state === "past" ? 0 : 1,
+    });
+  }
+  if (rightEl) {
+    gsap.set(rightEl, {
+      height: state === "active" ? "auto" : 0,
+      autoAlpha: state === "active" ? 1 : 0,
+    });
+  }
+  if (roleEl) gsap.set(roleEl, { color: state === "active" ? C.full : C.dim });
+  if (orgEl) gsap.set(orgEl, { color: state === "active" ? C.meta : C.dim });
+  
+  if (badgeEl) {
+    gsap.set(badgeEl, {
+      backgroundColor: state === "active" ? C.activeBadgeBg : C.dimBadgeBg,
+      color: state === "active" ? C.activeBadgeColor : C.dimBadgeColor,
+      borderColor: state === "active" ? C.activeBadgeBg : C.dimBadgeBorder,
+    });
+  }
 }
