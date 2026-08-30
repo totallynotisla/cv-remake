@@ -63,19 +63,27 @@ export default function FinalCTABlock() {
         Ready to Start
       </BracketTag>
 
-      {/* Headline */}
-      <div
+      {/* Headline — stock image clipped to text */}
+      <p
         aria-label="Have an Idea? Let's Make It Real."
-        className="cta-headline mb-48 flex flex-wrap justify-center gap-x-[2em] gap-y-0 overflow-hidden"
+        className="cta-headline mb-48 flex flex-wrap justify-center gap-x-[2em] gap-y-0"
+        style={{
+          backgroundImage: "url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1920&q=80')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+          color: "transparent",
+        }}
       >
         {HEADLINE_WORDS.map((word) => (
           <span key={word} className="overflow-hidden">
-            <span className="cta-word block font-display text-heading uppercase leading-[1.25] tracking-[0.042em] text-bone-white md:text-[7vw]">
+            <span className="cta-word block font-display text-heading uppercase leading-[1.25] tracking-[0.042em] md:text-[7vw]">
               {word}
             </span>
           </span>
         ))}
-      </div>
+      </p>
 
       {/* CTA buttons */}
       <div className="cta-action flex flex-wrap items-center justify-center gap-16">

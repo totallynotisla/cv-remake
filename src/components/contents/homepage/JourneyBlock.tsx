@@ -74,7 +74,7 @@ const C = {
   meta: "rgba(8,7,7,0.50)",
   dim: "rgba(8,7,7,0.35)",
   dimBorder: "rgba(8,7,7,0.25)",
-  activeBadgeBg: "black",
+  activeBadgeBg: "#A594C4",
   activeBadgeColor: "#F5F3EE",
   dimBadgeBg: "transparent",
   dimBadgeColor: "rgba(8,7,7,0.40)",
@@ -259,7 +259,7 @@ export default function JourneyBlock() {
           <div className="relative h-full w-full">
             <div className="absolute inset-0 scale-110">
               <svg
-                className="h-auto w-full text-obsidian/45 overflow-visible"
+                className="h-auto w-full text-lavender/70 overflow-visible"
                 viewBox="-50 0 1280 1600"
                 preserveAspectRatio="none"
                 fill="none"

@@ -131,6 +131,7 @@ export default function HeroBlock() {
           className="flex flex-wrap items-center justify-end gap-4 self-end"
           data-reveal
         >
+          <BracketTag className="text-lavender">AVAILABLE</BracketTag>
           <BracketTag className="text-bone-white/50">4+ YEARS</BracketTag>
           <BracketTag className="text-bone-white/50">FULLSTACK</BracketTag>
           <BracketTag className="text-bone-white/50">UI/UX</BracketTag>

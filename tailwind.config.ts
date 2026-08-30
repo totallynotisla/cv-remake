@@ -60,6 +60,7 @@ export default {
                 "bone-white": "#ffffff",
                 fog: "#c8c8c8",
                 slate: "#383838",
+                lavender: "#A594C4",
             },
             fontSize: {
                 caption: ["10px", { lineHeight: "1", letterSpacing: "0.86px" }],

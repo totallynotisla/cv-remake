@@ -43,7 +43,7 @@ export default function TopBar() {
           </Link>
 
           <nav className="flex phone:hidden items-center gap-6 font-mono text-[11px] font-medium uppercase tracking-[0.086em] text-bone-white">
-            <Link href="/projects" className="inline-flex items-center gap-1.5">WORK <Circle className="size-2 fill-current" /></Link>
+            <Link href="/projects" className="inline-flex items-center gap-1.5">WORK <Circle className="size-2 fill-lavender text-lavender" /></Link>
             <Link href="/#about">ABOUT</Link>
             <Link href="/#contact">REACH OUT</Link>
           </nav>

@@ -96,8 +96,10 @@ export default function SiteFooter() {
           <p className="font-mono text-caption text-bone-white/30 uppercase tracking-[0.086em]">
             © {new Date().getFullYear()} Komang Adi Wirawan. All rights reserved.
           </p>
-          <p className="font-mono text-caption text-bone-white/30 uppercase tracking-[0.086em]">
-            [MANGADI3859]
+          <p className="font-mono text-caption uppercase tracking-[0.086em] flex items-center gap-2">
+            <span className="inline-block size-1.5 rounded-full bg-lavender" aria-hidden />
+            <span className="text-lavender">Available for work</span>
+            <span className="text-bone-white/30 ml-2">[MANGADI3859]</span>
           </p>
         </div>
       </div>
