@@ -35,7 +35,7 @@ export async function POST(req: Request) {
 
 		return new Response(JSON.stringify({ status: "OK", message: "Message sent successfully" }), { status: 200 });
 	} catch (err) {
-		console.log(err);
+		console.error(err);
 		if (err instanceof Error) return new Response(JSON.stringify({ status: "FAILED", message: err.toString() }), { status: 500 });
 	}
 }

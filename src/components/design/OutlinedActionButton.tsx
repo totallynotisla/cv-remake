@@ -22,7 +22,7 @@ export default function OutlinedActionButton({
         void navigator.clipboard?.writeText(value).catch(() => {})
       }}
       className={cn(
-        "inline-flex items-center gap-2 rounded-ui border border-obsidian dark:border-bone-white bg-transparent px-4 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian dark:text-bone-white hover:opacity-80 transition-opacity",
+        "inline-flex items-center gap-2 rounded-ui border border-obsidian dark:border-bone-white bg-transparent px-1 py-1 font-mono text-caption text-obsidian dark:text-bone-white hover:opacity-80 transition-opacity",
         className
       )}
     >

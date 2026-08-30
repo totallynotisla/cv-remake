@@ -9,7 +9,7 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-transparent bg-bone-white text-pure-black px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.086em]",
+          "border-transparent bg-bone-white text-pure-black px-2 py-1 font-mono text-caption",
         secondary:
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive:

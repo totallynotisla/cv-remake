@@ -22,7 +22,7 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   return (
     <div className={cn(className)}>
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex items-baseline justify-between gap-1">
         <span className="font-mono text-sm font-medium">{name}</span>
         <span className="font-mono text-sm font-medium">{year}</span>
       </div>

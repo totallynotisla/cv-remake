@@ -69,7 +69,7 @@ export default function TopBar() {
 
       <Sheet onOpenChange={setIsOpen} open={isOpen} defaultOpen={false}>
         <SheetContent side="right" className="z-[101] bg-pure-black text-bone-white">
-          <div className="flex flex-col h-full pt-6 gap-4">
+          <div className="flex flex-col h-full pt-6 gap-1">
             <Link className={linkClass} href="/projects" >
               WORK <Circle className="size-2 fill-current" />
             </Link>
@@ -85,7 +85,7 @@ export default function TopBar() {
             <SheetFooter>
               <Link
                 href="/#contact"
-                className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-bone-white"
+                className="font-mono text-caption text-bone-white"
               >
                 REACH OUT <ArrowUpRight className="size-3.5" />
               </Link>

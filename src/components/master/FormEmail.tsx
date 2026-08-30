@@ -41,20 +41,20 @@ export default function EmailForm() {
 			}
 		} catch (error) {
 			toast({ title: "Error", description: "Failed to submit the form. Please try again." });
-			console.log("Form submission error", error);
+			console.error("Form submission error", error);
 		}
 	}
 
 	return (
 		<Form {...form}>
 			<Card className="w-1/2 tablet:w-full mr-auto" data-reveal>
-				<form onSubmit={form.handleSubmit(onSubmit)} className="p-6 flex flex-col gap-4">
+				<form onSubmit={form.handleSubmit(onSubmit)} className="p-6 flex flex-col gap-1">
 					<FormField
 						control={form.control}
 						name="email"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">Email</FormLabel>
+								<FormLabel className="font-mono text-caption">Email</FormLabel>
 								<FormControl>
 									<Input placeholder="awesome@gmail.com" type="email" {...field} />
 								</FormControl>
@@ -69,7 +69,7 @@ export default function EmailForm() {
 						name="subject"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">Subject</FormLabel>
+								<FormLabel className="font-mono text-caption">Subject</FormLabel>
 								<FormControl>
 									<Input placeholder="need help" type="" {...field} />
 								</FormControl>
@@ -84,7 +84,7 @@ export default function EmailForm() {
 						name="message"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">Message</FormLabel>
+								<FormLabel className="font-mono text-caption">Message</FormLabel>
 								<FormControl>
 									<Textarea placeholder="message" className="resize-none" rows={6} {...field} />
 								</FormControl>

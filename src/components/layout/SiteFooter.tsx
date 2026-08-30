@@ -37,13 +37,13 @@ export default function SiteFooter() {
   return (
     <footer
       id="footer"
-      className="border-t border-bone-white/15 bg-pure-black px-4 py-48 md:px-10"
+      className="border-t border-bone-white/15 bg-pure-black px-1 py-12 md:px-[10px]"
     >
-      <div className="flex flex-col gap-48">
+      <div className="flex flex-col gap-12">
         {/* Top row */}
-        <div className="flex flex-col gap-24 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           {/* Brand + tagline */}
-          <div className="flex flex-col gap-16 max-w-[280px]">
+          <div className="flex flex-col gap-4 max-w-[280px]">
             <Brand
               light
               className="h-12 w-12 p-1 aspect-square rounded-full bg-pure-black border border-bone-white/30"
@@ -56,15 +56,15 @@ export default function SiteFooter() {
 
           {/* Quick links */}
           <nav aria-label="Footer navigation">
-            <p className="mb-16 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-bone-white/30">
+            <p className="mb-4 font-mono text-caption text-bone-white/30">
               Navigation
             </p>
-            <ul className="flex flex-col gap-10">
+            <ul className="flex flex-col gap-[10px]">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-bone-white hover:opacity-70 transition-opacity"
+                    className="font-mono text-caption text-bone-white hover:opacity-70 transition-opacity"
                   >
                     {link.label}
                   </Link>
@@ -75,10 +75,10 @@ export default function SiteFooter() {
 
           {/* Socials */}
           <div>
-            <p className="mb-16 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-bone-white/30">
+            <p className="mb-4 font-mono text-caption text-bone-white/30">
               Socials
             </p>
-            <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-[10px]">
               {SOCIALS.map((s) => (
                 <SocialLink
                   key={s.label}
@@ -92,7 +92,7 @@ export default function SiteFooter() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-start justify-between gap-8 border-t border-bone-white/15 pt-24 md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-2 border-t border-bone-white/15 pt-6 md:flex-row md:items-center">
           <p className="font-mono text-caption text-bone-white/30 uppercase tracking-[0.086em]">
             © {new Date().getFullYear()} Komang Adi Wirawan. All rights reserved.
           </p>

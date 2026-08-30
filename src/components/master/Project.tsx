@@ -11,7 +11,7 @@ type Props = {
 export default function ProjectCard({ data }: Props) {
     return (
         <article data-reveal className="flex flex-col gap-3 w-full">
-            <div className="flex items-baseline justify-between gap-4">
+            <div className="flex items-baseline justify-between gap-1">
                 <h3 className="font-mono text-sm font-medium text-obsidian">{data.name}</h3>
                 {data.year && <span className="font-mono text-sm font-medium text-obsidian/70">{data.year}</span>}
             </div>

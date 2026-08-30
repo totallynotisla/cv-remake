@@ -9,7 +9,7 @@ type SliderProps = {
 	children: React.ReactNode;
 	className?: string;
 	options: SliderOptions;
-	fn?: (s: Splide) => any; //eslint-disable-line @typescript-eslint/no-explicit-any
+	fn?: (s: Splide) => void;
 };
 
 export const Slider = ({ children, className, options, fn }: SliderProps) => {

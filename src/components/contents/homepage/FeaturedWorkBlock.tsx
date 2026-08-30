@@ -97,12 +97,12 @@ export default function FeaturedWorkBlock() {
     <section
       ref={sectionRef}
       id="work"
-      className="bg-bone-white py-48 overflow-hidden"
+      className="bg-bone-white py-12 overflow-hidden"
     >
       {/* Header row */}
-      <div className="container px-4 md:px-10 mb-48 flex items-end justify-between gap-16">
+      <div className="container px-1 md:px-[10px] mb-12 flex items-end justify-between gap-4">
         <div>
-          <div className="mb-8 overflow-hidden fw-heading-wrap">
+          <div className="mb-2 overflow-hidden fw-heading-wrap">
             <SectionHeading className="fw-heading">
               Featured Work
             </SectionHeading>
@@ -110,14 +110,14 @@ export default function FeaturedWorkBlock() {
           <BracketTag>Selected Projects</BracketTag>
         </div>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-2">
           <Link
             href="/projects"
-            className="flex items-center gap-4 border border-pure-black/12 rounded-ui px-16 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian transition-colors hover:bg-obsidian hover:text-bone-white"
+          className="flex items-center gap-1 border border-pure-black/12 rounded-ui px-4 py-1 font-mono text-caption text-obsidian transition-colors hover:bg-obsidian hover:text-bone-white"
           >
             All Work <ArrowUpRight size={14} />
           </Link>
-          <div className="flex items-center gap-4 ml-8">
+          <div className="flex items-center gap-1 ml-2">
             <button
               type="button"
               onClick={handlePrev}
@@ -139,7 +139,7 @@ export default function FeaturedWorkBlock() {
       </div>
 
       {/* Carousel */}
-      <div className="fw-carousel pl-4 md:pl-10">
+      <div className="fw-carousel pl-1 md:pl-[10px]">
         <Slider
           options={options}
           className="cursor-grab active:cursor-grabbing"
@@ -164,15 +164,15 @@ export default function FeaturedWorkBlock() {
                     />
 
                     {/* Status tag top-right */}
-                    <div className="absolute right-16 top-16">
+                    <div className="absolute right-4 top-4">
                       <BracketTag className="text-bone-white">
                         {project.status}
                       </BracketTag>
                     </div>
 
                     {/* Text inside image, bottom */}
-                    <div className="absolute bottom-16 left-16 flex max-w-prose flex-col gap-8">
-                      <div className="flex items-baseline justify-between gap-4">
+                    <div className="absolute bottom-4 left-4 flex max-w-prose flex-col gap-2">
+                      <div className="flex items-baseline justify-between gap-1">
                         <span className="text-3xl font-bold text-white leading-body line-clamp-2">
                           {project.name}
                         </span>
@@ -185,11 +185,11 @@ export default function FeaturedWorkBlock() {
                       <p className="font-sans text-body text-white leading-body line-clamp-2">
                         {project.description}
                       </p>
-                      <div className="flex flex-wrap items-center gap-8">
+                      <div className="flex flex-wrap items-center gap-2">
                         {project.Techstacks.slice(0, 3).map((t) => (
                           <span
                             key={t.name}
-                            className="inline-flex items-center rounded-pill border border-bone-white/30 bg-bone-white/10 px-12 py-4 font-mono text-[10px] font-semibold uppercase tracking-[0.086em] text-bone-white"
+                            className="inline-flex items-center rounded-pill border border-bone-white/30 bg-bone-white/10 px-12 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.086em] text-bone-white"
                           >
                             {t.name}
                           </span>
@@ -205,18 +205,18 @@ export default function FeaturedWorkBlock() {
       </div>
 
       {/* Progress dashes + mobile nav */}
-      <div className="container px-4 md:px-10 mt-24 flex items-center justify-between md:justify-center gap-4">
-        <div className="flex items-center gap-4">
+      <div className="container px-1 md:px-[10px] mt-6 flex items-center justify-between md:justify-center gap-1">
+        <div className="flex items-center gap-1">
           {featured.map((project, i) => (
             <span
               key={project.detailHref}
               className={`h-2 rounded-pill transition-all duration-300 ${
-                i === activeIndex ? "w-24 bg-obsidian" : "w-8 bg-fog"
+                i === activeIndex ? "w-6 bg-obsidian" : "w-2 bg-fog"
               }`}
             />
           ))}
         </div>
-        <div className="flex items-center gap-8 md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
             onClick={handlePrev}
@@ -237,10 +237,10 @@ export default function FeaturedWorkBlock() {
       </div>
 
       {/* Show more (mobile) */}
-      <div className="container px-4 md:px-10 mt-48 flex justify-center md:hidden">
+      <div className="container px-1 md:px-[10px] mt-12 flex justify-center md:hidden">
         <Link
           href="/projects"
-          className="flex items-center gap-4 border border-pure-black/12 px-24 py-10 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian transition-colors hover:bg-obsidian hover:text-bone-white"
+          className="flex items-center gap-1 border border-pure-black/12 px-6 py-[10px] font-mono text-caption text-obsidian transition-colors hover:bg-obsidian hover:text-bone-white"
         >
           Show more <ArrowUpRight size={14} />
         </Link>

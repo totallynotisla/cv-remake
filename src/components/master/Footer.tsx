@@ -8,7 +8,7 @@ import { Github, Instagram, Linkedin, MessagesSquare } from "lucide-react";
 export default function Footer() {
     return (
         <footer id="socials" className="border mt-auto bg-obsidian text-bone-white">
-            <div className="flex flex-col p-4 gap-4 w-full">
+            <div className="flex flex-col p-1 gap-1 w-full">
                 <div className="flex justify-between phone:flex-col text-sm gap-2">
                     <div className="flex flex-col gap-2 max-w-[16rem]">
                         <Brand light className="h-14 w-14 p-1 aspect-square rounded-full bg-obsidian border border-bone-white" />

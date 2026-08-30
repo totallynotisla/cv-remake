@@ -120,18 +120,18 @@ export default function AboutBlock() {
     <section
       ref={sectionRef}
       id="about"
-      className="bg-pure-black px-4 py-[6rem] md:px-10"
+      className="bg-pure-black px-1 py-[6rem] md:px-[10px]"
     >
-      <div className="container grid grid-cols-1 gap-48 md:grid-cols-12">
+      <div className="container grid grid-cols-1 gap-12 md:grid-cols-12">
 
         {/* Left col — photo + meta */}
-        <div className="md:col-span-5 flex flex-col gap-24">
+        <div className="md:col-span-5 flex flex-col gap-6">
 
           {/* Photo placeholder — swap with real image later */}
           <div className="ab-photo relative w-full aspect-[3/4] rounded-image overflow-hidden bg-slate">
             {/* Placeholder inner — remove when real image provided */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-8 text-white/20">
-              <div className="w-16 h-16 rounded-full border border-white/20" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-white/20">
+              <div className="w-4 h-4 rounded-full border border-white/20" />
               <span className="font-mono text-caption uppercase tracking-[0.086em]">
                 Photo · 3:4
               </span>
@@ -141,7 +141,7 @@ export default function AboutBlock() {
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-pure-black/60 to-transparent" />
 
             {/* Location badge */}
-            <div className="absolute bottom-16 left-16 flex items-center gap-8 text-white">
+            <div className="absolute bottom-4 left-4 flex items-center gap-2 text-white">
               <MapPin size={12} className="text-white/60" />
               <span className="font-mono text-caption uppercase tracking-[0.086em] text-white/60">
                 Bali, Indonesia
@@ -150,14 +150,14 @@ export default function AboutBlock() {
           </div>
 
           {/* Quick meta strip */}
-          <div className="flex flex-col gap-8 border-t border-white/10 pt-16">
-            <div className="flex items-center gap-8 text-white/40">
+          <div className="flex flex-col gap-2 border-t border-white/10 pt-4">
+            <div className="flex items-center gap-2 text-white/40">
               <Calendar size={12} />
               <span className="font-mono text-caption uppercase tracking-[0.086em]">
                 Available for work
               </span>
             </div>
-            <div className="flex items-center gap-8 text-white/40">
+            <div className="flex items-center gap-2 text-white/40">
               <Briefcase size={12} />
               <span className="font-mono text-caption uppercase tracking-[0.086em]">
                 Freelance & Contract
@@ -171,7 +171,7 @@ export default function AboutBlock() {
 
           {/* Eyebrow + heading */}
           <div>
-            <BracketTag className="text-white/50 mb-8 block">
+            <BracketTag className="text-white/50 mb-2 block">
               About Me
             </BracketTag>
             <div className="overflow-hidden">
@@ -185,7 +185,7 @@ export default function AboutBlock() {
           </div>
 
           {/* Bio copy */}
-          <div className="flex flex-col gap-16">
+          <div className="flex flex-col gap-4">
             <p className="ab-body font-sans text-body text-white/70 leading-[1.6] max-w-prose">
               Based in Bali, Indonesia. I build fast, accessible, and visually
               refined web products — from pixel-perfect UIs to production-grade
@@ -199,9 +199,9 @@ export default function AboutBlock() {
           </div>
 
           {/* Stats row */}
-          <div className="ab-stats grid grid-cols-3 gap-16 border-t border-white/10 pt-24">
+          <div className="ab-stats grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
             {STATS.map((s) => (
-              <div key={s.label} className="ab-stat flex flex-col gap-4">
+              <div key={s.label} className="ab-stat flex flex-col gap-1">
                 <span className="font-display text-4xl text-bone-white leading-none tracking-[-0.04em]">
                   {s.value}
                 </span>
@@ -213,7 +213,7 @@ export default function AboutBlock() {
           </div>
 
           {/* Skills list */}
-          <ul className="ab-skills flex flex-col gap-0 border-t border-white/10 pt-24">
+          <ul className="ab-skills flex flex-col gap-0 border-t border-white/10 pt-6">
             {SKILLS.map((skill) => (
               <li
                 key={skill}

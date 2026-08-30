@@ -112,23 +112,18 @@ export default function HeroBlock() {
     <header
       ref={sectionRef}
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden px-4 bg-pure-black"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden px-1 bg-pure-black"
     >
       <div
         aria-hidden
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255,255,255,0.08) 1.5px, transparent 1.5px)",
-          backgroundSize: "26px 26px",
-        }}
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(rgba(255,255,255,0.08)_1.5px,transparent_1.5px)] bg-[length:26px_26px]"
       />
 
       <Logo3D />
 
       <div ref={contentRef} className="relative z-10 flex flex-col gap-12">
         <div
-          className="flex flex-wrap items-center justify-end gap-4 self-end"
+          className="flex flex-wrap items-center justify-end gap-1 self-end"
           data-reveal
         >
           <BracketTag className="text-lavender">AVAILABLE</BracketTag>
@@ -173,7 +168,7 @@ export default function HeroBlock() {
       </div>
 
       <div
-        className="absolute bottom-8 left-0 right-0 z-10"
+        className="absolute bottom-2 left-0 right-0 z-10"
         data-reveal
         data-reveal-delay="300"
       >

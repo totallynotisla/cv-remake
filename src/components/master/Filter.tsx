@@ -51,7 +51,7 @@ export function FilterItem(props: Props) {
 
 	return (
 		<div
-			className={cn("flex font-mono uppercase select-none cursor-pointer hover:border-obsidian border-fog px-4 py-2 border-b-2 transition", isActive && "border-obsidian")}
+			className={cn("flex font-mono uppercase select-none cursor-pointer hover:border-obsidian border-fog px-1 py-2 border-b-2 transition", isActive && "border-obsidian")}
 			onClick={clickFilter}
 		>
 			<span className="w-max">{title}</span>

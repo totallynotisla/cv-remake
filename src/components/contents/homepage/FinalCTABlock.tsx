@@ -57,24 +57,16 @@ export default function FinalCTABlock() {
     <section
       ref={sectionRef}
       id="cta"
-      className="bg-pure-black px-4 py-100 text-center md:px-10"
+      className="bg-pure-black px-1 py-[100px] text-center md:px-[10px]"
     >
-      <BracketTag className="mb-24 block text-bone-white/50">
+      <BracketTag className="mb-6 block text-bone-white/50">
         Ready to Start
       </BracketTag>
 
       {/* Headline — stock image clipped to text */}
       <p
         aria-label="Have an Idea? Let's Make It Real."
-        className="cta-headline mb-48 flex flex-wrap justify-center gap-x-[2em] gap-y-0"
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1920&q=80')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          color: "transparent",
-        }}
+        className="cta-headline mb-12 flex flex-wrap justify-center gap-x-[2em] gap-y-0 bg-[url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1920&q=80')] bg-cover bg-center text-transparent bg-clip-text"
       >
         {HEADLINE_WORDS.map((word) => (
           <span key={word} className="overflow-hidden">
@@ -86,16 +78,16 @@ export default function FinalCTABlock() {
       </p>
 
       {/* CTA buttons */}
-      <div className="cta-action flex flex-wrap items-center justify-center gap-16">
+      <div className="cta-action flex flex-wrap items-center justify-center gap-4">
         <Link
           href="#contact"
-          className="inline-flex items-center gap-8 rounded-[4px] bg-bone-white px-[28px] py-[20px] font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian transition-opacity hover:opacity-80"
+          className="inline-flex items-center gap-2 rounded-[4px] bg-bone-white px-[28px] py-[20px] font-mono text-caption text-obsidian transition-opacity hover:opacity-80"
         >
           Get in Touch <ArrowUpRight size={14} />
         </Link>
         <Link
           href="/projects"
-          className="rounded-[4px] border border-bone-white/30 px-[28px] py-[20px] font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-bone-white transition-colors hover:bg-bone-white hover:text-obsidian"
+          className="rounded-[4px] border border-bone-white/30 px-[28px] py-[20px] font-mono text-caption text-bone-white transition-colors hover:bg-bone-white hover:text-obsidian"
         >
           View All Work
         </Link>

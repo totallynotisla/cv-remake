@@ -21,7 +21,7 @@ export default function SocialLink({
       target="_blank"
       rel="noreferrer"
       className={cn(
-        "inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-inherit hover:opacity-70 transition-opacity no-underline",
+        "inline-flex items-center gap-2 font-mono text-caption text-inherit hover:opacity-70 transition-opacity no-underline",
         className
       )}
     >

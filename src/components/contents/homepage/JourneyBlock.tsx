@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowDownRight, Dot, Minus } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,7 +32,7 @@ const JOURNEY: JourneyEntry[] = [
     org: "Freelance",
     type: "work",
     description:
-      "Delivered 10+ client projects end-to-end — SaaS dashboards, landing pages, REST APIs.",
+      "Delivered 10+ client projects end-to-end - SaaS dashboards, landing pages, REST APIs.",
   },
   {
     year: "2022",
@@ -204,8 +205,8 @@ export default function JourneyBlock() {
     >
       {/* ── top bar ── */}
       <div className="border-y border-obsidian/10">
-        <div className="container grid grid-cols-[1fr_auto] items-center px-4 py-4 md:grid-cols-[1fr_auto_1fr] md:px-10">
-          <div className="flex items-center gap-4 font-mono text-caption uppercase tracking-[0.086em]">
+        <div className="container grid grid-cols-[1fr_auto] items-center px-1 py-1 md:grid-cols-[1fr_auto_1fr] md:px-[10px]">
+          <div className="flex items-center gap-1 font-mono text-caption uppercase tracking-[0.086em]">
             <span className="font-semibold">04</span>
             <span className="text-obsidian/20">/</span>
             <span className="text-obsidian/45">Journey</span>
@@ -213,7 +214,7 @@ export default function JourneyBlock() {
           <span className="hidden text-center font-mono text-caption uppercase tracking-[0.086em] text-obsidian/30 md:block">
             Selected moments
           </span>
-          <div className="flex items-center justify-end gap-4 font-mono text-caption uppercase tracking-[0.086em] text-obsidian/45">
+          <div className="flex items-center justify-end gap-1 font-mono text-caption uppercase tracking-[0.086em] text-obsidian/45">
             <span className="hidden sm:inline">In focus</span>
             <span className="tabular-nums">
               {String(focusIndex + 1).padStart(2, "0")} /{" "}
@@ -224,11 +225,11 @@ export default function JourneyBlock() {
       </div>
 
       {/* ── intro ── */}
-      <div className="container px-4 pt-20 md:px-10 md:pt-32 lg:pt-40">
-        <div className="jb-intro grid gap-10 border-b border-obsidian/10 pb-16 md:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] md:items-end md:gap-16 md:pb-24">
+      <div className="container px-1 pt-5 md:px-[10px] md:pt-32 lg:pt-40">
+        <div className="jb-intro grid gap-[10px] border-b border-obsidian/10 pb-4 md:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] md:items-end md:gap-4 md:pb-6">
           <div>
             <p className="mb-6 font-mono text-caption font-semibold uppercase tracking-[0.086em] text-obsidian/45">
-              Experience / 2020 — 2024
+              Experience / 2020 <Minus size={14} className="inline-block" /> 2024
             </p>
             <h2
               id="journey-heading"
@@ -241,7 +242,7 @@ export default function JourneyBlock() {
           </div>
           <p className="max-w-[22rem] font-sans text-[15px] leading-[1.55] text-obsidian/55 md:pb-1 md:text-body">
             A timeline of roles, projects, and turning points that shaped the
-            way I build — from first principles to working systems.
+            way I build - from first principles to working systems.
           </p>
         </div>
       </div>
@@ -251,9 +252,9 @@ export default function JourneyBlock() {
         ref={stickyPanelRef}
         className="relative min-h-screen overflow-hidden"
       >
-        {/* ── center spine — positioned at 62% of content width ── */}
+        {/* center spine - positioned at 62% of content width */}
         <div
-          className="pointer-events-none container absolute inset-y-0 top-[1.5rem] left-0 right-0 z-0 hidden md:block px-4 md:px-10"
+          className="pointer-events-none container absolute inset-y-0 top-[1.5rem] left-0 right-0 z-0 hidden md:block px-1 md:px-[10px]"
           aria-hidden
         >
           <div className="relative h-full w-full">
@@ -302,22 +303,22 @@ export default function JourneyBlock() {
                 data-index={i}
                 role="listitem"
                 aria-current={i === focusIndex ? "step" : undefined}
-                className="jb-row relative border-b border-obsidian/10 py-6 md:py-8"
+                className="jb-row relative border-b border-obsidian/10 py-6 md:py-2"
               >
-                <div className="container px-4 md:px-10">
+                <div className="container px-1 md:px-[10px]">
                   {/* two-column layout: name left of spine, badge on spine, meta+desc right */}
                   <div className="grid grid-cols-1 md:grid-cols-[62fr_auto_38fr] md:items-center md:gap-0">
-                    {/* left: role name — right-aligned */}
+                    {/* left: role name - right-aligned */}
                     <div className="jb-left overflow-hidden pr-6 md:text-right">
                       <h3 className="jb-role font-display text-[clamp(1.6rem,2.8vw,3rem)] leading-[0.9] tracking-[-0.055em]">
                         {entry.role.join(" ")}
                       </h3>
                       <p className="jb-org mt-2 font-mono text-caption uppercase tracking-[0.086em]">
-                        {entry.org} · {entry.year}
+                        {entry.org} <Dot size={16} className="inline-block" /> {entry.year}
                       </p>
                     </div>
 
-                    {/* center: numbered badge — sits on spine */}
+                    {/* center: numbered badge - sits on spine */}
                     <div className="hidden md:flex md:items-center md:justify-center md:px-0 min-w-[40px]">
                       <div className="jb-badge relative z-10 flex size-[25px] shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-semibold tabular-nums aspect-square">
                         {String(i + 1).padStart(2, "0")}
@@ -325,7 +326,7 @@ export default function JourneyBlock() {
                     </div>
                     {/* right: tag + description */}
                     <div className="jb-right overflow-hidden pl-0 md:pl-6">
-                      <div className="mt-4 md:mt-0">
+                      <div className="mt-1 md:mt-0">
                         <span className="jb-tag inline-block rounded-[3px] border px-2.5 py-0.5 font-mono text-caption uppercase tracking-[0.086em]">
                           {TYPE_LABEL[entry.type]}
                         </span>
@@ -341,9 +342,9 @@ export default function JourneyBlock() {
           </div>
 
           <div className="mt-auto border-t border-obsidian/10">
-            <div className="container flex items-center justify-between px-4 py-6 font-mono text-caption uppercase tracking-[0.086em] text-obsidian/30 md:px-10">
+            <div className="container flex items-center justify-between px-1 py-6 font-mono text-caption uppercase tracking-[0.086em] text-obsidian/30 md:px-[10px]">
               <span>Still building</span>
-              <span aria-hidden>↘</span>
+              <span aria-hidden><ArrowDownRight size={20} /></span>
             </div>
           </div>
         </div>

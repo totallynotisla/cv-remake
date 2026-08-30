@@ -11,7 +11,7 @@ export default function BracketTag({ children, className }: BracketTagProps) {
   return (
     <span
       className={cn(
-        "font-mono text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian dark:text-bone-white",
+        "font-mono text-[10px] md:text-caption text-obsidian dark:text-bone-white",
         className
       )}
     >

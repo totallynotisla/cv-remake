@@ -72,17 +72,6 @@ export default {
             borderRadius: {
                 image: "30px",
             },
-            spacing: {
-                "4": "4px",
-                "8": "8px",
-                "10": "10px",
-                "16": "16px",
-                "20": "20px",
-                "24": "24px",
-                "48": "48px",
-                "80": "80px",
-                "100": "100px",
-            },
             fontFamily: {
                 display: ["var(--font-display)"],
                 mono: ["var(--font-mono)"],

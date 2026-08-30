@@ -17,8 +17,8 @@ const ProjectDetail = ({ params }: { params: { detail: string } }) => {
 	if (!data) redirect("/projects");
 
 	return (
-		<main className="pt-32 pb-20 px-4 flex flex-col gap-12">
-			<div data-reveal="" className="flex flex-col gap-4">
+		<main className="pt-32 pb-5 px-1 flex flex-col gap-12">
+			<div data-reveal="" className="flex flex-col gap-1">
 				<BracketTag>PROJECT</BracketTag>
 				<h1 className="font-display text-heading uppercase leading-none tracking-[0.042em] text-obsidian">
 					{data.name}
@@ -37,17 +37,17 @@ const ProjectDetail = ({ params }: { params: { detail: string } }) => {
 				/>
 			</div>
 
-			<div data-reveal="" data-reveal-delay="200" className="grid grid-cols-1 md:grid-cols-3 gap-8">
+			<div data-reveal="" data-reveal-delay="200" className="grid grid-cols-1 md:grid-cols-3 gap-2">
 				<div className="flex flex-col gap-1">
-					<span className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">
+					<span className="font-mono text-caption">
 						STATUS
 					</span>
-					<span className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">
+					<span className="font-mono text-caption">
 						{data.status}
 					</span>
 				</div>
 				<div className="flex flex-col gap-1">
-					<span className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">
+					<span className="font-mono text-caption">
 						TECHSTACKS
 					</span>
 					<div className="flex flex-wrap gap-2">
@@ -59,11 +59,11 @@ const ProjectDetail = ({ params }: { params: { detail: string } }) => {
 					</div>
 				</div>
 				<div className="flex flex-col gap-1">
-					<span className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">
+					<span className="font-mono text-caption">
 						SOURCE
 					</span>
 					{data.href === "PRIVATE" ? (
-						<span className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">
+						<span className="font-mono text-caption">
 							PRIVATE
 						</span>
 					) : (

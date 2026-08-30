@@ -68,12 +68,12 @@ export default function ContactBlock() {
     <section
       ref={sectionRef}
       id="contact"
-      className="bg-pure-black px-4 py-48 md:px-10"
+      className="bg-pure-black px-1 py-12 md:px-[10px]"
     >
       <div className="container">
         {/* Heading */}
-        <div className="mb-48">
-          <div className="mb-8 overflow-hidden ct-heading-wrap">
+        <div className="mb-12">
+          <div className="mb-2 overflow-hidden ct-heading-wrap">
             <SectionHeading className="text-6xl text-bone-white">
               Contact Me
             </SectionHeading>
@@ -88,16 +88,16 @@ export default function ContactBlock() {
           {CONTACT_ROWS.map((row) => (
             <div
               key={row.label}
-              className="ct-row flex items-center justify-between py-24 gap-16 phone:flex-col phone:items-start"
+              className="ct-row flex items-center justify-between py-6 gap-4 phone:flex-col phone:items-start"
             >
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-bone-white/50 w-24 shrink-0">
+              <span className="font-mono text-caption text-bone-white/50 w-6 shrink-0">
                 {row.label}
               </span>
 
               {row.type === "email" ? (
                 <a
                   href={`mailto:${row.value}`}
-                  className="flex items-center gap-8 border border-bone-white/30 rounded-[4px] px-16 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-bone-white hover:bg-bone-white hover:text-obsidian transition-colors"
+                  className="flex items-center gap-2 border border-bone-white/30 rounded-[4px] px-4 py-1 font-mono text-caption text-bone-white hover:bg-bone-white hover:text-obsidian transition-colors"
                 >
                   {row.value}
                 </a>
@@ -106,7 +106,7 @@ export default function ContactBlock() {
                   href={row.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-8 rounded-[4px] border border-pure-black bg-bone-white px-16 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian"
+                  className="flex items-center gap-2 rounded-[4px] border border-pure-black bg-bone-white px-4 py-1 font-mono text-caption text-obsidian"
                 >
                   {row.value} <ArrowUpRight size={14} />
                 </a>
@@ -115,11 +115,11 @@ export default function ContactBlock() {
           ))}
 
           {/* Socials row */}
-          <div className="ct-row flex items-center justify-between py-24 gap-16 phone:flex-col phone:items-start">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-bone-white/50 w-24 shrink-0">
+          <div className="ct-row flex items-center justify-between py-6 gap-4 phone:flex-col phone:items-start">
+            <span className="font-mono text-caption text-bone-white/50 w-6 shrink-0">
               Connect
             </span>
-            <div className="flex flex-wrap gap-20">
+            <div className="flex flex-wrap gap-5">
               <SocialLink
                 className="text-bone-white"
                 href="https://www.linkedin.com/in/komang-adi-wirawan-b844802b5/"

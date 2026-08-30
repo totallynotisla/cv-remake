@@ -14,7 +14,7 @@ function TechItem({ children, title, className }: Props) {
         <TooltipProvider>
             <Tooltip>
                 <TooltipTrigger asChild>
-                    <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.086em] text-obsidian">
+                    <span className="inline-flex items-center gap-2 font-mono text-caption text-obsidian">
                         <span className="[&_svg]:grayscale [&_svg]:size-4">{children}</span>
                         {title}
                     </span>

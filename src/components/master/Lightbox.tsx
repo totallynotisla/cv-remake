@@ -120,13 +120,13 @@ export default function Lightbox({ lightbox, onClose }: Props) {
 			)}
 		>
 			{/* Top Right Controls Group */}
-			<div className="absolute left-5 right-5 top-5 z-[102] flex items-center gap-4 justify-between">
-				<div className="text-bone-white ml-4">
+			<div className="absolute left-5 right-5 top-5 z-[102] flex items-center gap-1 justify-between">
+				<div className="text-bone-white ml-1">
 					{currentIndex + 1} / {totalSlides}
 				</div>
 
 				{/* Download Button */}
-				<div className="flex items-center gap-4">
+				<div className="flex items-center gap-1">
 					<button
 						onClick={handleDownload}
 						className="text-bone-white/70 hover:text-bone-white transition-colors p-2 bg-pure-black/20 rounded-ui hover:bg-pure-black/50"
@@ -142,7 +142,7 @@ export default function Lightbox({ lightbox, onClose }: Props) {
 				</div>
 			</div>
 
-			<div className="md:hidden flex items-center justify-between absolute bottom-8 left-0 right-0 mx-8">
+			<div className="md:hidden flex items-center justify-between absolute bottom-2 left-0 right-0 mx-2">
 				{/* Previous Arrow */}
 				<button
 					onClick={handlePrev}
@@ -175,7 +175,7 @@ export default function Lightbox({ lightbox, onClose }: Props) {
 				onClick={handlePrev}
 				disabled={isFirst}
 				className={cn(
-					"absolute left-4 z-[102] text-bone-white/70 transition-all p-3 rounded-ui hidden md:block",
+					"absolute left-1 z-[102] text-bone-white/70 transition-all p-3 rounded-ui hidden md:block",
 					isFirst ? "opacity-0 pointer-events-none translate-x-[-10px]" : "opacity-100 hover:text-bone-white hover:bg-bone-white/10",
 				)}
 				aria-label="Previous image"
@@ -188,7 +188,7 @@ export default function Lightbox({ lightbox, onClose }: Props) {
 				onClick={handleNext}
 				disabled={isLast}
 				className={cn(
-					"absolute right-4 z-[102] text-bone-white/70 transition-all p-3 rounded-ui hidden md:block",
+					"absolute right-1 z-[102] text-bone-white/70 transition-all p-3 rounded-ui hidden md:block",
 					isLast ? "opacity-0 pointer-events-none translate-x-[10px]" : "opacity-100 hover:text-bone-white hover:bg-bone-white/10",
 				)}
 				aria-label="Next image"
@@ -197,7 +197,7 @@ export default function Lightbox({ lightbox, onClose }: Props) {
 			</button>
 
 			{/* Slider Container */}
-			<div className="w-full h-full flex items-center justify-center p-4">
+			<div className="w-full h-full flex items-center justify-center p-1">
 				<Slider
 					options={options}
 					className="w-full h-full flex items-center justify-center"
@@ -213,7 +213,7 @@ export default function Lightbox({ lightbox, onClose }: Props) {
 						{lightbox.getImages().map((img, idx) => (
 							<SliderItem key={idx} className="flex items-center justify-center w-full h-full">
 								<div className="relative flex items-center justify-center w-full h-full">
-									<div className="relative flex flex-col gap-4">
+									<div className="relative flex flex-col gap-1">
 										<Image
 											src={img.src}
 											alt={img.caption?.title || "Lightbox image"}

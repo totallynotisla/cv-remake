@@ -52,10 +52,10 @@ export default function Gallery({ data }: Props) {
 	return (
 		<div className="flex flex-col gap-12">
 			<div className="flex flex-col gap-6">
-				<div className={cn("grid gap-4 grid-cols-2")}>
+				<div className={cn("grid gap-1 grid-cols-2")}>
 					{/* 5. Map over the FLATTENED galleryItems */}
 					{galleryItems.slice(0, MAX_DISPLAYED_IMAGES).map((img, i) => (
-						<div key={i} className="group/gallery relative flex flex-col gap-4 items-center">
+						<div key={i} className="group/gallery relative flex flex-col gap-1 items-center">
 							<div
 								className="relative rounded-image aspect-[46/32] cursor-pointer hover:brightness-50 transition-all duration-300 w-full h-auto overflow-hidden"
 								onClick={() => (galleryItems.length >= MAX_DISPLAYED_IMAGES ? (i + 1 == MAX_DISPLAYED_IMAGES ? handleClick(0) : handleClick(i)) : handleClick(i))}

@@ -19,7 +19,7 @@ export default function TimeBadge() {
 	}, []);
 
 	return (
-		<span className="border border-bone-white/30 text-bone-white bg-transparent rounded-[4px] px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.086em]">
+		<span className="border border-bone-white/30 text-bone-white bg-transparent rounded-[4px] px-2 py-1 font-mono text-caption">
 			WITA(ID) {time ?? "--:--"}
 		</span>
 	);

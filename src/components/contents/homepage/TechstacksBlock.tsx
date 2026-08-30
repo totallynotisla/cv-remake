@@ -51,11 +51,11 @@ export default function TechstacksBlock() {
     <section
       ref={sectionRef}
       id="techstacks"
-      className="overflow-hidden border-none bg-pure-black py-20 md:py-28"
+      className="overflow-hidden border-none bg-pure-black py-5 md:py-28"
     >
       <div className="container">
         {/* Centered heading */}
-        <div className="overflow-hidden ts-heading-wrap mb-14 text-center px-4">
+        <div className="overflow-hidden ts-heading-wrap mb-14 text-center px-1">
           <p className="ts-heading font-display text-[40px] md:text-[48px] font-light tracking-[-0.04em] text-bone-white">
             Tools &amp; Technologies I work with.
           </p>
@@ -63,8 +63,7 @@ export default function TechstacksBlock() {
 
         {/* Constrained marquee area — doesn't bleed edge to edge */}
         <div
-          className="mx-auto max-w-[90vw] overflow-hidden flex flex-col gap-10"
-          style={{ maskImage: MASK, WebkitMaskImage: MASK }}
+          className="mx-auto max-w-[90vw] overflow-hidden flex flex-col gap-[10px] [mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_88%,transparent_100%)]"
         >
           {/* Row 1 — left */}
           <div className="relative flex overflow-hidden">
