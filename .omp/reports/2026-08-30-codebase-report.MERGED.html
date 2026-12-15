@@ -1,0 +1,79 @@
+<!-- APPROVED & MERGED AT 2026-08-30 -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codebase Review Report - 2026-08-30</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; color: #333; }
+        h1 { border-bottom: 2px solid #eaeaea; padding-bottom: 0.5rem; }
+        h2 { color: #2563eb; margin-top: 2rem; }
+        .issue-group { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .issue { border-bottom: 1px solid #e2e8f0; padding: 1rem 0; }
+        .issue:last-child { border-bottom: none; padding-bottom: 0; }
+        .issue-title { font-weight: 600; font-size: 1.1rem; margin-bottom: 0.5rem; }
+        code { background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; font-family: monospace; }
+        .file-path { color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem; display: block; }
+        .tag { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500; }
+        .tag.easy { background: #dcfce7; color: #166534; }
+        .tag.medium { background: #fef08a; color: #854d0e; }
+        .tag.hard { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <h1>Codebase Review Report</h1>
+    <p>Date: 2026-08-30</p>
+    <p>Analysis of UI inconsistencies, styling practices, and general bugs.</p>
+
+    <div class="issue-group">
+        <h2><span class="tag easy">Easy / Quick Wins</span></h2>
+        
+        <div class="issue">
+            <div class="issue-title">Non-Standard Unicode Icons</div>
+            <span class="file-path">src/components/contents/homepage/JourneyBlock.tsx</span>
+            <p>Using raw unicode characters like <code>↘</code> (line 346), <code>·</code>, and <code>—</code> as decorative icons instead of SVG icons. This creates accessibility issues and inconsistent rendering across operating systems. Recommended to replace with <code>lucide-react</code> icons (already in <code>package.json</code>).</p>
+        </div>
+
+        <div class="issue">
+            <div class="issue-title">Production Console Logs</div>
+            <span class="file-path">src/app/api/send/route.ts, src/components/master/FormEmail.tsx</span>
+            <p>Leftover <code>console.log(err)</code> statements in error handlers. Should be replaced with proper logging (e.g., <code>console.error</code>) or removed for production builds.</p>
+        </div>
+
+        <div class="issue">
+            <div class="issue-title">Usage of `any` Type</div>
+            <span class="file-path">src/components/master/Slider.tsx</span>
+            <p>Explicit <code>any</code> type used: <code>fn?: (s: Splide) =&gt; any;</code> with an eslint-disable comment. Should be typed properly as <code>void</code> or <code>unknown</code>.</p>
+        </div>
+    </div>
+
+    <div class="issue-group">
+        <h2><span class="tag medium">Medium / Refactoring</span></h2>
+        
+        <div class="issue">
+            <div class="issue-title">Hardcoded Arbitrary Tailwind Values & Duplication</div>
+            <span class="file-path">Global (e.g., TopBar.tsx, page.tsx, FormEmail.tsx)</span>
+            <p>Massive duplication of inline arbitrary Tailwind classes: <code>text-[11px] font-semibold uppercase tracking-[0.086em]</code>. The <code>tailwind.config.ts</code> actually defines a <code>text-caption</code> utility for this, but it is ignored. Recommended to create a custom CSS class or React component (like the existing <code>BracketTag</code>) to DRY this up.</p>
+        </div>
+
+        <div class="issue">
+            <div class="issue-title">Inline Styles Over Tailwind CSS</div>
+            <span class="file-path">src/components/contents/homepage/HeroBlock.tsx, FinalCTABlock.tsx, TechstacksBlock.tsx</span>
+            <p>Components use React <code>style={{ ... }}</code> for properties that Tailwind supports. Example: <code>style={{ backgroundImage: "radial-gradient(...)" }}</code> or <code>style={{ maskImage: MASK }}</code>. These should be moved to Tailwind arbitrary properties like <code>bg-[radial-gradient(...)]</code> or added as Tailwind plugins for consistency.</p>
+        </div>
+    </div>
+
+    <div class="issue-group">
+        <h2><span class="tag hard">Hard / Architectural</span></h2>
+        
+        <div class="issue">
+            <div class="issue-title">Tailwind Config Spacing Override</div>
+            <span class="file-path">tailwind.config.ts</span>
+            <p>The Tailwind configuration explicitly overrides base spacing keys to pixel values (e.g., <code>"4": "4px"</code>, <code>"48": "48px"</code>) instead of using Tailwind's default <code>rem</code> scale (where <code>4</code> = <code>16px</code>). This breaks standard Tailwind conventions, creates a steep learning curve for new developers, and leads to mixed usages like <code>px-4</code> (meaning 4px) vs <code>px-[18px]</code> (meaning 18px). This requires a global refactor of spacing utilities across all components to fix.</p>
+        </div>
+    </div>
+</body>
+</html>

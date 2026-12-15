@@ -2,10 +2,13 @@ import type { Config } from "tailwindcss";
 
 export default {
     darkMode: ["class"],
-    content: ["./pages/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}", "./app/**/*.{js,ts,jsx,tsx,mdx}"],
+    content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
     theme: {
         extend: {
             screens: {
+                "below-lg": {
+                    max: "1023px",
+                },
                 tablet: {
                     max: "768px",
                 },
@@ -54,14 +57,29 @@ export default {
                     "4": "hsl(var(--chart-4))",
                     "5": "hsl(var(--chart-5))",
                 },
+                "acid-lime": "#ebff00",
+                obsidian: "#080707",
+                "pure-black": "#000000",
+                "bone-white": "#ffffff",
+                fog: "#c8c8c8",
+                slate: "#383838",
+                lavender: "#A594C4",
+            },
+            fontSize: {
+                caption: ["10px", { lineHeight: "1", letterSpacing: "0.86px" }],
+                body: ["16px", { lineHeight: "1.4" }],
+                subheading: ["18px", { lineHeight: "1.4", letterSpacing: "-0.9px" }],
+                "heading-sm": ["32px", { lineHeight: "1", letterSpacing: "1.344px" }],
+                heading: ["48px", { lineHeight: "1", letterSpacing: "2.016px" }],
             },
             borderRadius: {
-                lg: "var(--radius)",
-                md: "calc(var(--radius) - 2px)",
-                sm: "calc(var(--radius) - 4px)",
+                image: "30px",
             },
-            backgroundImage: {
-                "hero-pattern": "url('/assets/bg-hero.png')",
+            fontFamily: {
+                display: ["var(--font-display)"],
+                mono: ["var(--font-mono)"],
+                sans: ["var(--font-sans)"],
+                button: ["var(--font-button)"],
             },
         },
     },
