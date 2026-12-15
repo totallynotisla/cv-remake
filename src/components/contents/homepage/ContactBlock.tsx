@@ -1,14 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, revealHeading } from "@/lib/motion";
 import BracketTag from "@/components/design/BracketTag";
 import SectionHeading from "@/components/design/SectionHeading";
 import SocialLink from "@/components/design/SocialLink";
 import { ArrowUpRight, Github, Instagram, Linkedin, MessagesSquare } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const CONTACT_ROWS = [
   {
@@ -28,40 +25,31 @@ export default function ContactBlock() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".ct-heading",
-        { yPercent: 110, autoAlpha: 0 },
-        {
-          yPercent: 0,
-          autoAlpha: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".ct-heading-wrap",
-            start: "top 85%",
-          },
-        },
-      );
+    const mm = gsap.matchMedia(sectionRef.current ?? undefined);
 
-      gsap.fromTo(
-        ".ct-row",
-        { yPercent: 20, autoAlpha: 0 },
-        {
-          yPercent: 0,
-          autoAlpha: 1,
-          duration: 0.6,
-          ease: "power3.out",
-          stagger: 0.12,
-          scrollTrigger: {
-            trigger: ".ct-rows",
-            start: "top 80%",
-          },
-        },
-      );
-    }, sectionRef);
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const heading = sectionRef.current?.querySelector<HTMLElement>(".ct-heading");
+      if (heading) revealHeading(heading);
 
-    return () => ctx.revert();
+      gsap.from(".ct-line", {
+        scaleX: 0,
+        duration: 1.2,
+        ease: "expo.out",
+        stagger: 0.12,
+        scrollTrigger: { trigger: ".ct-rows", start: "top 85%", once: true },
+      });
+
+      gsap.from(".ct-row > :not(.ct-line)", {
+        y: 24,
+        autoAlpha: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        stagger: 0.06,
+        scrollTrigger: { trigger: ".ct-rows", start: "top 85%", once: true },
+      });
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -74,7 +62,7 @@ export default function ContactBlock() {
         {/* Heading */}
         <div className="mb-12">
           <div className="mb-2 overflow-hidden ct-heading-wrap">
-            <SectionHeading className="text-6xl text-bone-white">
+            <SectionHeading className="ct-heading text-6xl text-bone-white">
               Contact Me
             </SectionHeading>
           </div>
@@ -84,12 +72,16 @@ export default function ContactBlock() {
         </div>
 
         {/* Contact rows */}
-        <div className="ct-rows flex flex-col divide-y divide-bone-white/15">
+        <div className="ct-rows flex flex-col">
           {CONTACT_ROWS.map((row) => (
             <div
               key={row.label}
-              className="ct-row flex items-center justify-between py-6 gap-4 phone:flex-col phone:items-start"
+              className="ct-row relative flex items-center justify-between py-6 gap-4 phone:flex-col phone:items-start"
             >
+              <span
+                aria-hidden
+                className="ct-line pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-bone-white/15"
+              />
               <span className="font-mono text-caption text-bone-white/50 w-6 shrink-0">
                 {row.label}
               </span>
@@ -97,6 +89,7 @@ export default function ContactBlock() {
               {row.type === "email" ? (
                 <a
                   href={`mailto:${row.value}`}
+                  data-magnetic
                   className="flex items-center gap-2 border border-bone-white/30 rounded-[4px] px-4 py-1 font-mono text-caption text-bone-white hover:bg-bone-white hover:text-obsidian transition-colors"
                 >
                   {row.value}
@@ -106,6 +99,7 @@ export default function ContactBlock() {
                   href={row.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-magnetic
                   className="flex items-center gap-2 rounded-[4px] border border-pure-black bg-bone-white px-4 py-1 font-mono text-caption text-obsidian"
                 >
                   {row.value} <ArrowUpRight size={14} />
@@ -115,7 +109,11 @@ export default function ContactBlock() {
           ))}
 
           {/* Socials row */}
-          <div className="ct-row flex items-center justify-between py-6 gap-4 phone:flex-col phone:items-start">
+          <div className="ct-row relative flex items-center justify-between py-6 gap-4 phone:flex-col phone:items-start">
+            <span
+              aria-hidden
+              className="ct-line pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-bone-white/15"
+            />
             <span className="font-mono text-caption text-bone-white/50 w-6 shrink-0">
               Connect
             </span>

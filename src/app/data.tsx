@@ -70,7 +70,7 @@ export type ProjectType = {
 
 type Status = "archived" | "maintained" | "on-going" | "active";
 
-type Techstack = {
+export type Techstack = {
   name: string;
   icon: JSX.Element;
 };

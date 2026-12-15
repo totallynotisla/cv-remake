@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { gsap, onLoaderDone, prefersReducedMotion } from "@/lib/motion";
 
 // ─── 3D LOGO TUNING KNOBS ───
 // Edit these to adjust the sculpture. Dev server hot-reloads — no rebuild needed.
@@ -28,9 +29,12 @@ const CAMERA_Z = 20;
 export default function Logo3D({
   className,
   color = "white",
+  progressRef,
 }: {
   className?: string;
   color?: "dark" | "white";
+  /** 0..1 scroll progress; adds up to 1.25 extra turns of Y rotation. */
+  progressRef?: MutableRefObject<number>;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -46,6 +50,16 @@ export default function Logo3D({
     let renderer: THREE.WebGLRenderer | null = null;
     let geometry: THREE.ExtrudeGeometry | null = null;
     let material: THREE.MeshPhysicalMaterial | null = null;
+    let offLoader: (() => void) | null = null;
+    let onPointerMove: ((e: PointerEvent) => void) | null = null;
+
+    const reduced = prefersReducedMotion();
+    const state = {
+      introY: reduced ? 0 : -Math.PI * 2,
+      scale: reduced ? 1 : 0.001,
+      tiltX: 0,
+      tiltY: 0,
+    };
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
@@ -135,9 +149,38 @@ export default function Logo3D({
         mesh = new THREE.Mesh(geometry, material);
         // y-flip: SVG is y-down, three is y-up — without this the logo renders upside down
         mesh.scale.set(LOGO_SCALE * LOGO_WIDTH_FACTOR, -LOGO_SCALE, LOGO_SCALE);
-        scene.add(mesh);
+        const group = new THREE.Group();
+        group.add(mesh);
+        scene.add(group);
         const logo = mesh;
         resize();
+
+        if (!reduced) {
+          offLoader = onLoaderDone(() => {
+            gsap.to(state, {
+              introY: 0,
+              scale: 1,
+              duration: 1.8,
+              ease: "expo.out",
+            });
+          });
+
+          if (window.matchMedia("(pointer: fine)").matches) {
+            const tiltXTo = gsap.quickTo(state, "tiltX", {
+              duration: 1,
+              ease: "power3",
+            });
+            const tiltYTo = gsap.quickTo(state, "tiltY", {
+              duration: 1,
+              ease: "power3",
+            });
+            onPointerMove = (e: PointerEvent) => {
+              tiltXTo((e.clientY / window.innerHeight - 0.5) * 0.5);
+              tiltYTo((e.clientX / window.innerWidth - 0.5) * 0.6);
+            };
+            window.addEventListener("pointermove", onPointerMove);
+          }
+        }
 
         // Drag to rotate; auto-rotate pauses while dragging (desktop only — on touch we keep native page scroll)
         if (!("ontouchstart" in window)) {
@@ -148,21 +191,28 @@ export default function Logo3D({
           controls.enableZoom = false;
           controls.minPolarAngle = Math.PI * 0.25;
           controls.maxPolarAngle = Math.PI * 0.75;
-          controls.autoRotate = true;
+          controls.autoRotate = !reduced;
           controls.autoRotateSpeed = 1.2;
           controls.addEventListener("start", () => {
             controls!.autoRotate = false;
           });
           controls.addEventListener("end", () => {
-            controls!.autoRotate = true;
+            controls!.autoRotate = !reduced;
           });
         }
 
+        const bobAmplitude = reduced ? 0 : 0.15;
         const animate = () => {
           if (disposed) return;
           const t = clock.getElapsedTime();
           logo.position.x = baseX;
-          logo.position.y = baseY + Math.sin(t * 0.8) * 0.15;
+          logo.position.y = baseY + Math.sin(t * 0.8) * bobAmplitude;
+          group.rotation.x = state.tiltX;
+          group.rotation.y =
+            state.introY +
+            state.tiltY +
+            (progressRef?.current ?? 0) * Math.PI * 1.25;
+          group.scale.setScalar(state.scale);
           controls?.update();
           renderer?.render(scene, camera);
           rafId = requestAnimationFrame(animate);
@@ -176,6 +226,9 @@ export default function Logo3D({
     return () => {
       disposed = true;
       cancelAnimationFrame(rafId);
+      gsap.killTweensOf(state);
+      offLoader?.();
+      if (onPointerMove) window.removeEventListener("pointermove", onPointerMove);
       controls?.dispose();
       resizeObserver?.disconnect();
       geometry?.dispose();
@@ -183,7 +236,7 @@ export default function Logo3D({
       renderer?.dispose();
       renderer?.domElement.remove();
     };
-  }, [color]);
+  }, [color, progressRef]);
 
   return (
     <div

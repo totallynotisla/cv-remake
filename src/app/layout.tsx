@@ -8,6 +8,7 @@ import FloatingCTA from "@/components/layout/FloatingCTA";
 import CornerTab from "@/components/layout/CornerTab";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Reveal from "@/components/layout/Reveal";
+import Cursor from "@/components/layout/Cursor";
 import Loader from "@/components/layout/Loader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import { Toaster } from "@/components/ui/toaster";
@@ -107,6 +108,7 @@ export default function RootLayout({
 					<FloatingCTA />
 					<CornerTab />
 					<Reveal />
+					<Cursor />
 					{children}
 					<SiteFooter />
 				</SmoothScroll>

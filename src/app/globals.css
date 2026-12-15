@@ -16,6 +16,26 @@ body {
     .container {
         @apply mx-auto px-1 max-w-[80rem];
     }
+    .link-draw {
+        position: relative;
+    }
+    .link-draw::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        height: 1px;
+        width: 100%;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .link-draw:hover::after,
+    .link-draw:focus-visible::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
 }
 
 @layer base {
@@ -81,5 +101,19 @@ body {
     }
     body {
         @apply bg-background text-foreground;
+    }
+    :focus-visible {
+        outline: 2px solid hsl(var(--ring));
+        outline-offset: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
     }
 }

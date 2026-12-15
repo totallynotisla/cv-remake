@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, onLoaderDone } from "@/lib/motion";
 import BracketTag from "@/components/design/BracketTag";
 import ScrollIndicator from "@/components/layout/ScrollIndicator";
 import Logo3D from "@/components/three/Logo3D";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const HEADLINES: string[][] = [
   ["FULLSTACK", "DEVELOPER", "TURNING IDEAS", "INTO REALITY"],
@@ -21,23 +18,41 @@ const HEADING_CLASS =
 export default function HeroBlock() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const logoProgress = useRef(0);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef.current ?? undefined);
+
+    // Both conditions listed: matchMedia only runs the callback while at least one matches.
+    const conditions = {
+      reduce: "(prefers-reduced-motion: reduce)",
+      motion: "(prefers-reduced-motion: no-preference)",
+    };
+    mm.add(conditions, (ctx) => {
       const groups = gsap.utils.toArray<HTMLElement>(".hero-headline-group");
       const line = (group: HTMLElement) =>
         gsap.utils.toArray<HTMLElement>(".hero-headline-line", group);
 
       const [g0, g1, g2] = groups;
+
+      if (ctx.conditions?.reduce) {
+        // No pin, no intro: only the first headline group is shown.
+        gsap.set([...line(g1), ...line(g2)], { autoAlpha: 0 });
+        return;
+      }
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: "+=250%",
+          end: "+=200%",
           pin: true,
           scrub: 1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            logoProgress.current = self.progress;
+          },
         },
       });
 
@@ -50,7 +65,7 @@ export default function HeroBlock() {
           stagger: 0.05,
           ease: "power2.in",
         },
-        0.95,
+        0.35,
       )
         .fromTo(
           line(g1),
@@ -62,7 +77,7 @@ export default function HeroBlock() {
             stagger: 0.07,
             ease: "power2.out",
           },
-          1.35,
+          0.75,
         )
         .to(
           line(g1),
@@ -73,7 +88,7 @@ export default function HeroBlock() {
             stagger: 0.05,
             ease: "power2.in",
           },
-          2.15,
+          1.55,
         )
         .fromTo(
           line(g2),
@@ -85,7 +100,7 @@ export default function HeroBlock() {
             stagger: 0.07,
             ease: "power2.out",
           },
-          2.55,
+          1.95,
         )
         .to(
           line(g2),
@@ -96,16 +111,52 @@ export default function HeroBlock() {
             stagger: 0.05,
             ease: "power2.in",
           },
-          3.15,
+          2.55,
         )
         .to(
           contentRef.current,
           { autoAlpha: 0, y: -32, duration: 0.5, ease: "power2.in" },
-          3.5,
+          2.9,
+        )
+        .to(
+          ".hero-logo",
+          { scale: 0.6, autoAlpha: 0, duration: 0.5, ease: "power2.in" },
+          2.9,
         );
-    }, sectionRef);
 
-    return () => ctx.revert();
+      const offLoader = onLoaderDone(() =>
+        ctx.add(() => {
+          const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
+          intro
+            .from(".hero-grid", { autoAlpha: 0, duration: 1.2 }, 0)
+            .from(line(g0), { yPercent: 110, duration: 1.2, stagger: 0.08 }, 0.1);
+
+          gsap.utils.toArray<HTMLElement>(".hero-tag").forEach((el, i) => {
+            const at = 0.45 + i * 0.08;
+            intro
+              .from(el, { autoAlpha: 0, duration: 0.01 }, at)
+              .to(
+                el,
+                {
+                  duration: 0.8,
+                  scrambleText: {
+                    text: el.textContent ?? "",
+                    chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+                    speed: 0.6,
+                  },
+                },
+                at,
+              );
+          });
+
+          intro.from(".hero-scroll", { autoAlpha: 0, y: 12, duration: 0.8 }, 1);
+        }),
+      );
+
+      return () => offLoader();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -116,20 +167,19 @@ export default function HeroBlock() {
     >
       <div
         aria-hidden
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(rgba(255,255,255,0.08)_1.5px,transparent_1.5px)] bg-[length:26px_26px]"
+        className="hero-grid absolute inset-0 pointer-events-none bg-[radial-gradient(rgba(255,255,255,0.08)_1.5px,transparent_1.5px)] bg-[length:26px_26px]"
       />
 
-      <Logo3D />
+      <div className="hero-logo absolute inset-0 z-[20]">
+        <Logo3D className="absolute inset-0" progressRef={logoProgress} />
+      </div>
 
       <div ref={contentRef} className="relative z-10 flex flex-col gap-12">
-        <div
-          className="flex flex-wrap items-center justify-end gap-1 self-end"
-          data-reveal
-        >
-          <BracketTag className="text-lavender">AVAILABLE</BracketTag>
-          <BracketTag className="text-bone-white/50">4+ YEARS</BracketTag>
-          <BracketTag className="text-bone-white/50">FULLSTACK</BracketTag>
-          <BracketTag className="text-bone-white/50">UI/UX</BracketTag>
+        <div className="hero-tags flex flex-wrap items-center justify-end gap-1 self-end">
+          <BracketTag className="hero-tag text-lavender">AVAILABLE</BracketTag>
+          <BracketTag className="hero-tag text-bone-white/50">4+ YEARS</BracketTag>
+          <BracketTag className="hero-tag text-bone-white/50">FULLSTACK</BracketTag>
+          <BracketTag className="hero-tag text-bone-white/50">UI/UX</BracketTag>
         </div>
 
         <div className="grid max-w-4xl ml-12">
@@ -167,11 +217,7 @@ export default function HeroBlock() {
         </div>
       </div>
 
-      <div
-        className="absolute bottom-2 left-0 right-0 z-10"
-        data-reveal
-        data-reveal-delay="300"
-      >
+      <div className="hero-scroll absolute bottom-2 left-0 right-0 z-10">
         <div className="text-bone-white">
           <ScrollIndicator />
         </div>
