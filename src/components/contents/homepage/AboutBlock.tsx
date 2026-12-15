@@ -219,7 +219,7 @@ export default function AboutBlock() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className="bg-pure-black px-1 py-[6rem] md:px-[10px]">
+    <section ref={sectionRef} id="about" className="bg-pure-black px-5 py-[6rem] md:px-[10px]">
       <div className="container grid grid-cols-1 gap-12 md:grid-cols-12">
         {/* Left col — photo + meta, held in view while the right column scrolls */}
         <div className="flex flex-col gap-6 md:sticky md:top-24 md:col-span-5 md:self-start">

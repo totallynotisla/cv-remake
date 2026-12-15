@@ -6,6 +6,9 @@ export default {
     theme: {
         extend: {
             screens: {
+                "below-lg": {
+                    max: "1023px",
+                },
                 tablet: {
                     max: "768px",
                 },

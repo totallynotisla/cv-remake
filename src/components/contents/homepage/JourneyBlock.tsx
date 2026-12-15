@@ -131,10 +131,12 @@ function buildSpine(
 /**
  * Lavender sheet left behind once the asterisk has covered the stage: the full stage rect plus a
  * bottom edge that bulges into a travelling wave as the stage scrolls away (`q` 0 → 1).
- * The edge never rises above the stage bottom, so nothing of the stage shows through.
+ * The edge never rises above the stage bottom, so nothing of the stage shows through. Below 1024px
+ * the bulge stays shallower than the panel's top padding, so it never covers the first entry.
  */
 function sheetPath(w: number, h: number, q: number): string {
-  const amp = Math.min(h * 0.24, 240) * Math.sin(Math.PI * q);
+  const cap = w < 1024 ? Math.min(w * 0.12, 72) : 240;
+  const amp = Math.min(h * 0.24, cap) * Math.sin(Math.PI * q);
   const n = 8;
   const pts = Array.from({ length: n + 1 }, (_, i) => {
     const u = i / n;
@@ -427,7 +429,7 @@ export default function JourneyBlock() {
       {/* ── stage: pinned while the asterisk floods it, then lifts away as a lavender sheet ── */}
       <div ref={stageRef} className="jb-stage relative z-20 flex min-h-[100svh] flex-col bg-pure-black">
         <div className="border-y border-bone-white/10">
-          <div className="container grid grid-cols-[1fr_auto] items-center px-1 py-1 md:grid-cols-[1fr_auto_1fr] md:px-[10px]">
+          <div className="container grid grid-cols-[1fr_auto] items-center px-5 py-1 md:grid-cols-[1fr_auto_1fr] md:px-[10px]">
             <div className="flex items-center gap-1 font-mono text-caption uppercase tracking-[0.086em]">
               <span className="font-semibold">04</span>
               <span className="text-bone-white/20">/</span>
@@ -446,7 +448,7 @@ export default function JourneyBlock() {
           </div>
         </div>
 
-        <div className="container mt-auto px-1 pb-10 pt-5 md:px-[10px] md:pb-16 md:pt-32">
+        <div className="container mt-auto px-5 pb-10 pt-5 md:px-[10px] md:pb-16 md:pt-32">
           <div className="jb-intro grid gap-[10px] border-b border-bone-white/10 pb-4 md:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] md:items-end md:gap-4 md:pb-6">
             <div>
               <p className="mb-6 font-mono text-caption font-semibold uppercase tracking-[0.086em] text-bone-white/45">
@@ -517,7 +519,7 @@ export default function JourneyBlock() {
 
         <ol
           aria-label="Career journey"
-          className="container relative z-10 flex flex-col px-1 py-10 md:px-[10px] lg:h-full lg:justify-center lg:pb-12 lg:pt-24"
+          className="container relative z-10 flex flex-col px-5 pb-10 pt-16 md:px-[10px] lg:h-full lg:justify-center lg:pb-12 lg:pt-24"
         >
           {JOURNEY.map((entry, i) => (
             <li
@@ -565,7 +567,7 @@ export default function JourneyBlock() {
       </div>
 
       <div className="border-t border-bone-white/10">
-        <div className="container flex items-center justify-between px-1 py-6 font-mono text-caption uppercase tracking-[0.086em] text-bone-white/30 md:px-[10px]">
+        <div className="container flex items-center justify-between px-5 py-6 font-mono text-caption uppercase tracking-[0.086em] text-bone-white/30 md:px-[10px]">
           <span>Still building</span>
           <span aria-hidden><ArrowDownRight size={20} /></span>
         </div>

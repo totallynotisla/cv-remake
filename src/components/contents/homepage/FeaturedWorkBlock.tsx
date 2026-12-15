@@ -157,7 +157,7 @@ export default function FeaturedWorkBlock({ projects, totalProjects }: Props) {
         className="fw-pin flex flex-col py-12 motion-safe:lg:h-screen motion-safe:lg:justify-center motion-safe:lg:py-0 motion-safe:lg:pt-28"
       >
         {/* Header row */}
-        <div className="container mb-12 flex items-end justify-between gap-4 px-1 md:px-[10px]">
+        <div className="container mb-12 flex items-end justify-between gap-4 px-5 md:px-[10px]">
           <div>
             <div className="mb-2">
               <SectionHeading className="fw-heading">
@@ -182,7 +182,7 @@ export default function FeaturedWorkBlock({ projects, totalProjects }: Props) {
         </div>
 
         {/* Gallery track */}
-        <div ref={wrapRef} className="container px-1 md:px-[10px]">
+        <div ref={wrapRef} className="container px-5 md:px-[10px]">
           <div
             ref={trackRef}
             className="fw-track flex flex-col gap-6 motion-safe:lg:w-max motion-safe:lg:flex-row motion-safe:lg:items-stretch"

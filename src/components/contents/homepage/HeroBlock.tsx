@@ -13,7 +13,7 @@ const HEADLINES: string[][] = [
 ];
 
 const HEADING_CLASS =
-  "font-display text-5xl leading-none text-bone-white tracking-[-0.06em]";
+  "font-display text-[clamp(2.25rem,10.5vw,3rem)] leading-none text-bone-white tracking-[-0.06em]";
 
 export default function HeroBlock() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -163,26 +163,27 @@ export default function HeroBlock() {
     <header
       ref={sectionRef}
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden px-1 bg-pure-black"
+      className="relative min-h-screen flex flex-col justify-end pb-28 overflow-hidden px-5 bg-pure-black md:px-[10px] lg:justify-center lg:pb-0 lg:px-1"
     >
       <div
         aria-hidden
         className="hero-grid absolute inset-0 pointer-events-none bg-[radial-gradient(rgba(255,255,255,0.08)_1.5px,transparent_1.5px)] bg-[length:26px_26px]"
       />
 
-      <div className="hero-logo absolute inset-0 z-[20]">
+      {/* Below lg the logo takes the top of the screen behind the headline and lets touches through to the page. */}
+      <div className="hero-logo pointer-events-none absolute inset-x-0 top-[9%] z-0 h-[48%] lg:pointer-events-auto lg:inset-0 lg:h-auto lg:z-[20]">
         <Logo3D className="absolute inset-0" progressRef={logoProgress} />
       </div>
 
-      <div ref={contentRef} className="relative z-10 flex flex-col gap-12">
-        <div className="hero-tags flex flex-wrap items-center justify-end gap-1 self-end">
+      <div ref={contentRef} className="relative z-10 flex flex-col gap-6 lg:gap-12">
+        <div className="hero-tags flex max-w-full flex-wrap items-center gap-1 self-start lg:justify-end lg:self-end">
           <BracketTag className="hero-tag text-lavender">AVAILABLE</BracketTag>
           <BracketTag className="hero-tag text-bone-white/50">4+ YEARS</BracketTag>
           <BracketTag className="hero-tag text-bone-white/50">FULLSTACK</BracketTag>
           <BracketTag className="hero-tag text-bone-white/50">UI/UX</BracketTag>
         </div>
 
-        <div className="grid max-w-4xl ml-12">
+        <div className="grid max-w-4xl lg:ml-12">
           {HEADLINES.map((lines, i) => {
             const heading =
               i === 0 ? (

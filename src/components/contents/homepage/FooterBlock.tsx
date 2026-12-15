@@ -125,10 +125,7 @@ export default function FooterBlock() {
         {/* Bottom bar */}
         <div className="flex flex-col items-start justify-between gap-2 border-t border-bone-white/15 pt-6 md:flex-row md:items-center">
           <p className="font-mono text-caption text-bone-white/30 uppercase tracking-[0.086em]">
-            © {new Date().getFullYear()} Komang Adi Wirawan. All rights reserved.
-          </p>
-          <p className="font-mono text-caption text-bone-white/30 uppercase tracking-[0.086em]">
-            [MANGADI3859]
+            © {new Date().getFullYear()} totallynotisla. All rights reserved.
           </p>
         </div>
       </div>

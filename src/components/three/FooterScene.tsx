@@ -5,8 +5,12 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { prefersReducedMotion } from "@/lib/motion";
 
-/** Where the ring coil sits in the canvas, in CSS px: centre and outer radius. */
-export type CoilAnchor = (width: number, height: number) => { x: number; y: number; radius: number };
+/** Where the ring coil sits in the canvas, in CSS px: centre and outer radius, plus an optional
+ *  opacity (default 1) for layouts where the coil sits behind text. */
+export type CoilAnchor = (
+  width: number,
+  height: number,
+) => { x: number; y: number; radius: number; opacity?: number };
 
 type FooterSceneProps = {
   anchor: CoilAnchor;
@@ -453,7 +457,15 @@ export default function FooterScene({ anchor, progressRef, className }: FooterSc
     let width = 1;
     let height = 1;
     const place = () => {
-      const { x, y, radius } = anchorRef.current(width, height);
+      const { x, y, radius, opacity = 1 } = anchorRef.current(width, height);
+      const transparent = opacity < 1;
+      for (const m of materials) {
+        if (m.transparent !== transparent) {
+          m.transparent = transparent;
+          m.needsUpdate = true;
+        }
+        m.opacity = opacity;
+      }
       const viewH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const perPx = viewH / height;
       coil.position.set((x - width / 2) * perPx, -(y - height / 2) * perPx, 0);

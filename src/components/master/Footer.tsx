@@ -44,8 +44,6 @@ export default function Footer() {
                 <Separator className="bg-bone-white/20" />
                 <div className="flex items-center text-sm gap-2 phone:flex-col">
                     <p className="text-bone-white/70">Copyright &copy; All rights reserved</p>
-                    <Separator orientation="vertical" className="w-[1px] h-6 bg-bone-white/20 phone:hidden" />
-                    <p className="text-bone-white/70">mangadi3859</p>
                 </div>
             </div>
         </footer>

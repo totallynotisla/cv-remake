@@ -14,7 +14,7 @@ body {
 
 @layer components {
     .container {
-        @apply mx-auto px-1 max-w-[80rem];
+        @apply mx-auto px-5 md:px-[10px] max-w-[80rem];
     }
     .link-draw {
         position: relative;

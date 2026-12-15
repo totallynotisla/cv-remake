@@ -10,7 +10,7 @@ import { ArrowUpRight, Github, Instagram, Linkedin, MessagesSquare } from "lucid
 const CONTACT_ROWS = [
   {
     label: "Email",
-    value: "mangadi3859@gmail.com",
+    value: "wkomangadi44@gmail.com",
     type: "email" as const,
   },
   {
@@ -56,7 +56,7 @@ export default function ContactBlock() {
     <section
       ref={sectionRef}
       id="contact"
-      className="bg-pure-black px-1 py-12 md:px-[10px]"
+      className="bg-pure-black px-5 py-12 md:px-[10px]"
     >
       <div className="container">
         {/* Heading */}

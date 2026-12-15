@@ -17,7 +17,7 @@ const ProjectDetail = ({ params }: { params: { detail: string } }) => {
 	if (!data) redirect("/projects");
 
 	return (
-		<main className="pt-32 pb-5 px-1 flex flex-col gap-12">
+		<main className="pt-32 pb-5 px-5 md:px-1 flex flex-col gap-12">
 			<div data-reveal="" className="flex flex-col gap-1">
 				<BracketTag>PROJECT</BracketTag>
 				<h1 className="font-display text-heading uppercase leading-none tracking-[0.042em] text-obsidian">

@@ -38,14 +38,14 @@ const SOCIALS = [
   },
 ];
 
-const EMAIL = "mangadi3859@gmail.com";
+const EMAIL = "wkomangadi44@gmail.com";
 
 /** Coil centre (the innermost ring) and outer radius. It hangs off the top-right corner with roughly
- *  an eighth of it out of view; on narrow screens it sits above the headline. */
+ *  an eighth of it out of view; on narrow screens it sits lower, faded, behind the top of the headline. */
 const coilAnchor: CoilAnchor = (w) =>
   w >= 1024
     ? { x: w * 0.9, y: 300, radius: Math.min(w * 0.34, 500) }
-    : { x: w * 0.86, y: 150, radius: Math.min(w * 0.46, 200) };
+    : { x: w * 0.86, y: 270, radius: Math.min(w * 0.46, 200), opacity: 0.4 };
 
 export default function SiteFooter() {
   const footerRef = useRef<HTMLElement>(null);
@@ -135,7 +135,7 @@ export default function SiteFooter() {
       />
 
       {/* Below lg the coil takes the first 380px, so the call to action starts under it. */}
-      <div className="container px-1 pb-6 pt-[380px] md:px-[10px] lg:pt-40">
+      <div className="container px-5 pb-6 pt-[380px] md:px-[10px] lg:pt-40">
         {/* ── call to action ── */}
         <div className="max-w-[46rem]">
           <BracketTag className="ft-tag mb-6 block text-bone-white/50">Ready to Start</BracketTag>
@@ -211,15 +211,14 @@ export default function SiteFooter() {
         {/* ── bottom bar ── */}
         <div className="mt-20 flex flex-col items-start justify-between gap-2 md:flex-row md:items-center">
           <p className="font-mono text-caption uppercase tracking-[0.086em] text-bone-white/30">
-            © {new Date().getFullYear()} Komang Adi Wirawan. All rights reserved.
+            © {new Date().getFullYear()} totallynotisla. All rights reserved.
           </p>
-          <p className="font-mono text-caption uppercase tracking-[0.086em] text-bone-white/30">[MANGADI3859]</p>
         </div>
       </div>
 
       <p
         aria-hidden
-        className="footer-mark select-none overflow-hidden whitespace-nowrap px-1 pt-[5rem] text-center font-display text-[9vw] uppercase leading-[0.8] tracking-[-0.04em] text-bone-white md:px-[10px]"
+        className="footer-mark select-none overflow-hidden whitespace-nowrap px-5 pt-[5rem] text-center font-display text-[9vw] uppercase leading-[0.8] tracking-[-0.04em] text-bone-white md:px-[10px]"
       >
         totallynotisla
       </p>

@@ -9,7 +9,7 @@ export default function Projects() {
     return (
         <main>
             <section id="projects" className="pb-5 pt-6 bg-bone-white">
-                <div className="px-1 w-full flex flex-col">
+                <div className="px-5 md:px-1 w-full flex flex-col">
                     <div data-reveal="">
                         <SectionHeading as="h2" size="lg">
                             ALL PROJECTS

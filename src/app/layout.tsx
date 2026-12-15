@@ -4,7 +4,6 @@ import "./globals.css";
 import "@splidejs/splide/dist/css/splide.min.css";
 import "@splidejs/splide/dist/css/themes/splide-default.min.css";
 import TopBar from "@/components/layout/TopBar";
-import FloatingCTA from "@/components/layout/FloatingCTA";
 import CornerTab from "@/components/layout/CornerTab";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Reveal from "@/components/layout/Reveal";
@@ -105,7 +104,6 @@ export default function RootLayout({
 				<SmoothScroll>
 					<Toaster />
 					<TopBar />
-					<FloatingCTA />
 					<CornerTab />
 					<Reveal />
 					<Cursor />

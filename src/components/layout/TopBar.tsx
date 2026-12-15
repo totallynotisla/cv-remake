@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Circle, Logs } from "lucide-react";
-import { Sheet, SheetContent, SheetFooter } from "@/components/ui/sheet";
-import { Separator } from "@/components/ui/separator";
+import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/motion";
 import TimeBadge from "./TimeBadge";
 
@@ -49,8 +48,11 @@ export default function TopBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const linkClass =
-    "font-mono text-[11px] font-medium uppercase tracking-[0.086em] text-obsidian dark:text-bone-white";
+  const menuLinks = [
+    { label: "Work", href: "/projects" },
+    { label: "About", href: "/#about" },
+    { label: "Contact", href: "/#contact" },
+  ];
 
   return (
     <>
@@ -63,7 +65,7 @@ export default function TopBar() {
             : "bg-transparent"
         }`}
       >
-        <div className="container grid grid-cols-[1fr_auto_1fr] items-center">
+        <div className="container grid grid-cols-[1fr_auto_1fr] items-center below-lg:flex below-lg:justify-between">
           <Link
             href="/"
             className="justify-self-start font-mono text-[10px] font-semibold uppercase tracking-[0.109em] text-bone-white"
@@ -71,7 +73,7 @@ export default function TopBar() {
             [TOTALLYNOTISLA]
           </Link>
 
-          <nav className="flex phone:hidden items-center gap-6 font-mono text-[11px] font-medium uppercase tracking-[0.086em] text-bone-white">
+          <nav className="flex below-lg:hidden items-center gap-6 font-mono text-[11px] font-medium uppercase tracking-[0.086em] text-bone-white">
             <Link href="/projects" className="link-draw inline-flex items-center gap-1.5">WORK <Circle className="size-2 fill-lavender text-lavender" /></Link>
             <Link href="/#about" className="link-draw">ABOUT</Link>
             <Link href="/#contact" className="link-draw">REACH OUT</Link>
@@ -82,14 +84,16 @@ export default function TopBar() {
             <Link
               href="/#contact"
               data-magnetic
-              className="inline-flex phone:hidden items-center gap-2 rounded-[4px] bg-bone-white text-pure-black px-[18px] py-[11px] font-mono text-[14px] font-medium uppercase transition-opacity hover:opacity-70"
+              className="inline-flex below-lg:hidden items-center gap-2 rounded-[4px] bg-bone-white text-pure-black px-[18px] py-[11px] font-mono text-[14px] font-medium uppercase transition-opacity hover:opacity-70"
             >
               BOOK A CALL <ArrowUpRight className="size-3.5" />
             </Link>
             <button
+              type="button"
               onClick={() => setIsOpen(true)}
-              className="hidden phone:block text-bone-white hover:opacity-65 transition-opacity"
+              className="hidden below-lg:inline-flex size-11 -mr-2.5 items-center justify-center text-bone-white hover:opacity-65 transition-opacity"
               aria-label="Open menu"
+              aria-expanded={isOpen}
             >
               <Logs className="size-6" />
             </button>
@@ -98,28 +102,47 @@ export default function TopBar() {
       </header>
 
       <Sheet onOpenChange={setIsOpen} open={isOpen} defaultOpen={false}>
-        <SheetContent side="right" className="z-[101] bg-pure-black text-bone-white">
-          <div className="flex flex-col h-full pt-6 gap-1">
-            <Link className={linkClass} href="/projects" >
-              WORK <Circle className="size-2 fill-current" />
-            </Link>
-            <Link className={linkClass} href="/#about">
-              ABOUT
-            </Link>
-            <Link className={linkClass} href="/#contact">
-              REACH OUT
-            </Link>
+        <SheetContent
+          side="right"
+          aria-describedby={undefined}
+          className="z-[101] flex w-full flex-col border-bone-white/15 bg-pure-black px-5 pb-8 pt-24 text-bone-white sm:max-w-sm"
+        >
+          <SheetTitle className="sr-only">Menu</SheetTitle>
+          <nav aria-label="Mobile">
+            <ol className="flex flex-col border-t border-bone-white/15">
+              {menuLinks.map((link, i) => (
+                <li key={link.href} className="border-b border-bone-white/15">
+                  <SheetClose asChild>
+                    <Link
+                      href={link.href}
+                      className="flex items-baseline justify-between gap-4 py-5 font-display text-[2.5rem] leading-none tracking-[-0.06em] text-bone-white transition-opacity hover:opacity-70"
+                    >
+                      {link.label}
+                      <span className="font-mono text-caption tracking-[0.086em] text-bone-white/40">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </Link>
+                  </SheetClose>
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-            <Separator className="mt-auto" />
-
-            <SheetFooter>
+          <div className="mt-auto flex flex-col gap-4">
+            <a
+              href="mailto:wkomangadi44@gmail.com"
+              className="font-mono text-caption tracking-[0.086em] text-bone-white/60"
+            >
+              wkomangadi44@gmail.com
+            </a>
+            <SheetClose asChild>
               <Link
                 href="/#contact"
-                className="font-mono text-caption text-bone-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] bg-bone-white px-5 font-mono text-[14px] font-medium uppercase text-pure-black transition-opacity hover:opacity-80"
               >
-                REACH OUT <ArrowUpRight className="size-3.5" />
+                Book a call <ArrowUpRight className="size-3.5" />
               </Link>
-            </SheetFooter>
+            </SheetClose>
           </div>
         </SheetContent>
       </Sheet>
