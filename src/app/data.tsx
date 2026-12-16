@@ -68,7 +68,7 @@ export type ProjectType = {
   year?: string;
 };
 
-type Status = "archived" | "maintained" | "on-going" | "active";
+export type Status = "archived" | "maintained" | "on-going" | "active";
 
 export type Techstack = {
   name: string;
