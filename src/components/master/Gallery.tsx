@@ -1,97 +1,65 @@
-import React, { useState, useMemo } from "react";
+import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
-import Lightbox, { LightboxAnjeng } from "./Lightbox";
-import { Button } from "@/components/ui/button";
+import { Maximize2 } from "lucide-react";
+import Lightbox from "./Lightbox";
 
-type Props = {
-	data: {
-		src: string;
-		alt: string;
-	}[];
-};
+type Props = { name: string; images: string[] };
 
-const MAX_DISPLAYED_IMAGES = 9;
+export default function Gallery({ name, images }: Props) {
+  const [selected, setSelected] = useState(0);
 
-export default function Gallery({ data }: Props) {
-	// 1. Add state to trigger React re-renders
-	const [_, setIsLightboxOpen] = useState(false); //eslint-disable-line @typescript-eslint/no-unused-vars
+  return (
+    <div role="group" aria-label={`${name} gallery`}>
+      <Dialog.Root>
+        <Dialog.Trigger asChild>
+          <button
+            type="button"
+            aria-label={`Enlarge ${name} image ${selected + 1}`}
+            className="group relative block aspect-[8/5] w-full overflow-hidden rounded-2xl border border-bone-white/15 bg-obsidian focus-visible:outline-offset-4 active:opacity-90 md:rounded-image"
+          >
+            <Image
+              key={images[selected]}
+              src={images[selected]}
+              alt={`${name} preview ${selected + 1}`}
+              fill
+              sizes="(min-width: 1280px) 730px, (min-width: 1024px) 58vw, 100vw"
+              priority={selected === 0}
+              className="object-contain duration-500 motion-safe:transition-transform motion-safe:group-hover:scale-[1.02]"
+            />
+            <span className="absolute bottom-3 right-3 grid size-11 place-items-center rounded-[4px] bg-pure-black/80 text-bone-white transition-colors group-hover:bg-bone-white group-hover:text-obsidian md:bottom-5 md:right-5">
+              <Maximize2 aria-hidden size={18} />
+            </span>
+          </button>
+        </Dialog.Trigger>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-[110] bg-pure-black/95" />
+          <Dialog.Content
+            data-lenis-prevent
+            aria-describedby={undefined}
+            className="fixed inset-0 z-[111] flex flex-col gap-4 p-4 text-bone-white md:p-8"
+          >
+            <Lightbox name={name} images={images} selected={selected} onSelect={setSelected} />
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
 
-	const filtered = data;
-
-	// 2. Flatten the images first!
-	// This creates a single list of images for the grid so the index 'i' matches the Lightbox index exactly.
-	const galleryItems = filtered;
-
-	// 3. Initialize Lightbox Class using the flattened items
-	const lb = useMemo(
-		() =>
-			new LightboxAnjeng(
-				galleryItems.map((img) => ({
-					src: img.src,
-					caption: {
-						title: img.alt,
-					},
-				})),
-			),
-		[galleryItems],
-	);
-
-	// 4. Update Handler to sync Class state + React state
-	function handleClick(index: number) {
-		lb.setSlide(index);
-		lb.open();
-		setIsLightboxOpen(true); // Force React to render the open state
-	}
-
-	function handleClose() {
-		lb.close();
-		setIsLightboxOpen(false); // Force React to render the closed state
-	}
-
-	return (
-		<div className="flex flex-col gap-12">
-			<div className="flex flex-col gap-6">
-				<div className={cn("grid gap-1 grid-cols-2")}>
-					{/* 5. Map over the FLATTENED galleryItems */}
-					{galleryItems.slice(0, MAX_DISPLAYED_IMAGES).map((img, i) => (
-						<div key={i} className="group/gallery relative flex flex-col gap-1 items-center">
-							<div
-								className="relative rounded-image aspect-[46/32] cursor-pointer hover:brightness-50 transition-all duration-300 w-full h-auto overflow-hidden"
-								onClick={() => (galleryItems.length >= MAX_DISPLAYED_IMAGES ? (i + 1 == MAX_DISPLAYED_IMAGES ? handleClick(0) : handleClick(i)) : handleClick(i))}
-							>
-								{galleryItems.length >= MAX_DISPLAYED_IMAGES && (
-									<div className="place-items-center hidden group-last/gallery:grid absolute inset-0 place-items bg-pure-black/25">
-										<Button
-											variant={"outline"}
-											className="border-bone-white max-md:text-xs max-md:px-2 max-md:py-1 text-bone-white hover:!bg-bone-white hover:!text-obsidian group-hover/gallery:underline "
-										>
-											Click to see more
-										</Button>
-									</div>
-								)}
-								<Image
-									src={img.src}
-									width={480}
-									// loading="lazy"
-									height={320}
-									alt={img.alt}
-									className="object-cover w-full h-full"
-								/>
-							</div>
-
-							<div className="font-mono text-sm uppercase tracking-[2px] text-obsidian flex flex-col items-center">
-								<span className="font-medium">{img.alt}</span>
-							</div>
-						</div>
-					))}
-				</div>
-
-				{/* <Button>SEE ALL</Button> */}
-			</div>
-
-			{/* 6. Pass the onClose handler */}
-			<Lightbox lightbox={lb} onClose={handleClose} />
-		</div>
-	);
+      {images.length > 1 && (
+        <div className="mt-4 flex items-center gap-2 md:gap-3">
+          {images.map((src, index) => (
+            <button
+              type="button"
+              key={src}
+              aria-label={`Show image ${index + 1}`}
+              aria-pressed={selected === index}
+              onClick={() => setSelected(index)}
+              className="relative h-11 w-[18%] max-w-20 overflow-hidden rounded-md border-2 border-transparent opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 aria-pressed:border-lavender aria-pressed:opacity-100 md:h-14"
+            >
+              <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }

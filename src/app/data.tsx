@@ -81,7 +81,7 @@ export const Data: ProjectType[] = [
     featured: true,
     description: "Website for GMTI 2025 of STIKOM BALI.",
     longDescription:
-      "Website for GMTI 2025 of STIKOM BALI. I was coordinator of web development division and also one of the developer for frontend page who also manages the deployment process and devops",
+      "I coordinated web development for GMTI 2025 at STIKOM Bali. I also built part of the frontend and managed deployment and DevOps.",
     image: "/assets/portfolio/gmti/gmti.jpg",
     thumbnail: "/assets/portfolio/gmti/thumbnail.png",
     gallery: ["/assets/portfolio/gmti/gmti.jpg"],
@@ -117,7 +117,7 @@ export const Data: ProjectType[] = [
     featured: true,
     description: "Website for Fasttekno 2025 & 2026",
     longDescription:
-      "I was previously a Web Developer for Fasttekno 2025 & 2026. I was responsible for developing the backend page and also manages the deployment process and devops. I'm currently the coordinator of web development division for Fasttekno 2026",
+      "I built the backend and managed deployments for Fasttekno 2025 and 2026. For the 2026 event, I also lead the web development team.",
     image: "/assets/portfolio/fasttekno26/3.png",
     thumbnail: "/assets/portfolio/fasttekno26/thumbnail.png",
     gallery: [
@@ -166,7 +166,7 @@ export const Data: ProjectType[] = [
     description:
       "Azari Villa is a dynamic company profile featuring villa listing, booking, company profile, and management system.",
     longDescription:
-      "Azari Villa is a dynamic company profile featuring villa listing, booking, company profile, and management system. I was responsible for developing the frontend page and also manages the CI process and deployment cycles.",
+      "Visitors can browse villas and book a stay on the Azari Villa website. I built the frontend and managed continuous integration and deployments.",
     image: "/assets/portfolio/azari/1.png",
     thumbnail: "/assets/portfolio/azari/thumbnail.png",
     gallery: [
@@ -217,14 +217,13 @@ export const Data: ProjectType[] = [
     description:
       "Kali Bali Properties is a dynamic company profile featuring villa listing, booking, company profile, and management system.",
     longDescription:
-      "Kali Bali Properties is a dynamic company profile featuring villa listing, booking, company profile, and management system. I was responsible for developing the frontend page and also manages the CI process and deployment cycles.",
+      "I built the frontend for Kali Bali Properties, including villa listings and bookings. I also managed continuous integration and deployments.",
     image: "/assets/portfolio/kalibali/3.png",
     thumbnail: "/assets/portfolio/kalibali/3.png",
     gallery: [
       "/assets/portfolio/kalibali/1.png",
       "/assets/portfolio/kalibali/2.png",
       "/assets/portfolio/kalibali/3.png",
-      "/assets/portfolio/kalibali/4.png",
     ],
     status: "maintained",
     Techstacks: [
@@ -268,7 +267,7 @@ export const Data: ProjectType[] = [
     description:
       "Gerawana URL Shortener is a simple and efficient tool to shorten long URLs, built with NextJS and TailwindCSS.",
     longDescription:
-      "Gerawana URL Shortener is a simple and efficient tool to shorten long URLs. It is built using NextJS and TailwindCSS, providing a modern and responsive user interface. The project includes features such as custom URL aliases and click tracking. It is designed to be easy to use and deploy, making it a great solution for anyone looking to manage and share links more effectively.",
+      "Gerawana turns long URLs into short links. You can choose a custom alias for each link and track how often people click it.",
     image: "/assets/portfolio/gerawana/gerawana-url.png",
     thumbnail: "/assets/portfolio/gerawana/gerawana-url.png",
     gallery: ["/assets/portfolio/gerawana/gerawana-url.png"],
@@ -313,7 +312,7 @@ export const Data: ProjectType[] = [
     description:
       "A local site to fix visual novel sprites, built with nodejs and express.",
     longDescription:
-      "SpriteWeb Fix is a local web application designed to assist in fixing visual novel sprites. Built with Node.js and Express, it provides a user-friendly interface for managing and editing sprite images. The application supports various image formats and offers tools for adjusting sprite positions, sizes, and other properties. It aims to streamline the process of sprite correction, making it easier for developers and artists to maintain visual consistency in their projects.",
+      "SpriteWeb Fix runs locally. Artists and developers can adjust the size and position of visual novel sprites to keep characters aligned across scenes.",
     image: "/assets/portfolio/sprite/sprite.png",
     thumbnail: "/assets/portfolio/sprite/sprite.png",
     gallery: ["/assets/portfolio/sprite/sprite.png"],
@@ -363,7 +362,7 @@ export const Data: ProjectType[] = [
     description:
       "A chrome extension to bypass youtube block, built with javascript and webpack",
     longDescription:
-      "Youtube Block Bypass is a Chrome extension designed to bypass YouTube's anti-ad blocker mechanisms. Built with JavaScript and Webpack, this extension allows users to watch YouTube videos without interruptions from ads by embedding the video in an iframe. It features a simple and intuitive interface, making it easy for users to enable or disable the ad-block bypass functionality. The extension is lightweight and efficient, ensuring minimal impact on browsing performance while providing an uninterrupted viewing experience on YouTube.",
+      "A Chrome extension that plays YouTube videos in an embedded player. Viewers can switch the extension on or off.",
     image: "/assets/portfolio/ytblock/image.png",
     thumbnail: "/assets/portfolio/ytblock/image.png",
     gallery: ["/assets/portfolio/ytblock/image.png"],
@@ -403,7 +402,7 @@ export const Data: ProjectType[] = [
     name: "Oregairu Zoku PC Port",
     description: "Oregairu visual novel port to PC, built with Ren'Py",
     longDescription:
-      "Oregairu Zoku PC Port is a project that ports the Oregairu visual novel to PC using Ren'Py. It aims to provide a seamless experience for fans of the series, allowing them to enjoy the visual novel on their computers.",
+      "I ported the Oregairu Zoku visual novel to PC using Ren’Py.",
     image: "/assets/portfolio/zoku/image.png",
     thumbnail: "/assets/portfolio/zoku/image.png",
     gallery: ["/assets/portfolio/zoku/image.png"],
@@ -427,7 +426,7 @@ export const Data: ProjectType[] = [
     name: "Oregairu Kan PC Port",
     description: "Oregairu visual novel port to PC, built with Ren'Py",
     longDescription:
-      "Oregairu Kan PC Port is a project that ports the Oregairu visual novel to PC using Ren'Py. It aims to provide a seamless experience for fans of the series, allowing them to enjoy the visual novel on their computers.",
+      "I’m porting the Oregairu Kan visual novel to PC using Ren’Py.",
     image: "/assets/portfolio/kan/image.jpg",
     thumbnail: "/assets/portfolio/kan/image.jpg",
     gallery: ["/assets/portfolio/kan/image.jpg"],
