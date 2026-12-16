@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Github, Instagram, Linkedin, MessagesSquare } from "lucide-react";
 import { gsap, SplitText, revealHeading } from "@/lib/motion";
 import SocialLink from "@/components/design/SocialLink";
@@ -47,13 +48,25 @@ const coilAnchor: CoilAnchor = (w) =>
     ? { x: w * 0.9, y: 300, radius: Math.min(w * 0.34, 500) }
     : { x: w * 0.86, y: 270, radius: Math.min(w * 0.46, 200), opacity: 0.4 };
 
+const compactAnchor: CoilAnchor = (w) =>
+  w >= 1024
+    ? { x: w * 0.84, y: 295, radius: Math.min(w * 0.22, 310) }
+    : { x: w * 0.86, y: 65, radius: Math.min(w * 0.31, 118), opacity: 0.4 };
+
 export default function SiteFooter() {
+  const compact = usePathname() !== "/";
   const footerRef = useRef<HTMLElement>(null);
   const introRef = useRef(0);
 
   useEffect(() => {
     const footer = footerRef.current;
     if (!footer) return;
+    // The shared layout survives navigation. Inner pages should not depend on
+    // scroll positions measured while the much longer homepage was mounted.
+    if (compact) {
+      introRef.current = 1;
+      return;
+    }
     const mm = gsap.matchMedia(footer);
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -119,23 +132,24 @@ export default function SiteFooter() {
     });
 
     return () => mm.revert();
-  }, []);
+  }, [compact]);
 
   return (
     <footer
       ref={footerRef}
       id="footer"
+      data-compact={compact || undefined}
       className="relative isolate overflow-hidden border-t border-bone-white/10 bg-pure-black text-bone-white"
     >
       {/* ── background: smoke trail + dot grid + ring coil (WebGL) ── */}
       <FooterScene
-        anchor={coilAnchor}
+        key={compact ? "compact" : "landing"}
+        anchor={compact ? compactAnchor : coilAnchor}
         progressRef={introRef}
         className="pointer-events-none absolute inset-0 -z-10"
       />
 
-      {/* Below lg the coil takes the first 380px, so the call to action starts under it. */}
-      <div className="container px-5 pb-6 pt-[380px] md:px-[10px] lg:pt-40">
+      <div className={`container pb-6 ${compact ? "pt-40" : "pt-[380px] lg:pt-40"}`}>
         {/* ── call to action ── */}
         <div className="max-w-[46rem]">
           <BracketTag className="ft-tag mb-6 block text-bone-white/50">Ready to Start</BracketTag>

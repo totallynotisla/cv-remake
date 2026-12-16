@@ -5,6 +5,7 @@ import { gsap, onLoaderDone } from "@/lib/motion";
 import BracketTag from "@/components/design/BracketTag";
 import ScrollIndicator from "@/components/layout/ScrollIndicator";
 import Logo3D from "@/components/three/Logo3D";
+import HeroSmoke from "@/components/three/HeroSmoke";
 
 const HEADLINES: string[][] = [
   ["FULLSTACK", "DEVELOPER", "TURNING IDEAS", "INTO REALITY"],
@@ -123,6 +124,7 @@ export default function HeroBlock() {
           { scale: 0.6, autoAlpha: 0, duration: 0.5, ease: "power2.in" },
           2.9,
         );
+      tl.to(".hero-smoke", { autoAlpha: 0, duration: 0.5, ease: "power2.in" }, 2.9);
 
       const offLoader = onLoaderDone(() =>
         ctx.add(() => {
@@ -169,6 +171,9 @@ export default function HeroBlock() {
         aria-hidden
         className="hero-grid absolute inset-0 pointer-events-none bg-[radial-gradient(rgba(255,255,255,0.08)_1.5px,transparent_1.5px)] bg-[length:26px_26px]"
       />
+
+      {/* The footer's smoke simulation as a backdrop: behind the logo and the text, never takes touches. */}
+      <HeroSmoke className="hero-smoke pointer-events-none absolute inset-0 z-0" />
 
       {/* Below lg the logo takes the top of the screen behind the headline and lets touches through to the page. */}
       <div className="hero-logo pointer-events-none absolute inset-x-0 top-[9%] z-0 h-[48%] lg:pointer-events-auto lg:inset-0 lg:h-auto lg:z-[20]">

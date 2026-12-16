@@ -187,16 +187,33 @@ const ShapeSwarm = forwardRef<ShapeSwarmHandle, ShapeSwarmProps>(function ShapeS
       const { cx, cy, size } = box;
       const scattered = shape < 0;
       const r2 = MOUSE_RADIUS * MOUSE_RADIUS;
+      const waveAmp = scattered ? Math.min(Math.max(size * 0.07, 16), 36) : Math.min(Math.max(size * 0.012, 3), 6.5);
+      const wanderAmp = scattered ? waveAmp * 0.7 : waveAmp * 0.4;
       const damp = Math.pow(0.86, dt);
 
-      for (const p of particles) {
+      const dustCount = particles.length * DUST;
+      const dustAmp = Math.min(Math.max(size * 0.06, 14), 32);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         const leaving = now < p.release;
         const ux = leaving ? p.ox : p.nx;
         const uy = leaving ? p.oy : p.ny;
-        // Resting shimmer; the cloud breathes much harder than a formed shape.
-        const jit = scattered ? 26 : 1.6;
-        const tx = cx + ux * size + Math.sin(t * 0.8 + p.seed * 40) * jit;
-        const ty = cy + uy * size + Math.cos(t * 0.7 + p.seed * 25) * jit;
+        // Idle drift: a travelling wave shared by neighbours (so the silhouette sways as one body)
+        // plus a smaller per-particle wander. The cloud and the dust halo roam far more than a formed shape.
+        const loose = scattered || i < dustCount;
+        const wave = scattered ? waveAmp : loose ? dustAmp * 0.6 : waveAmp;
+        const wander = scattered ? wanderAmp : loose ? dustAmp : wanderAmp;
+        const sx = p.seed * 40;
+        const sy = p.seed * 25;
+        const wf = 0.45 + p.seed * 0.5;
+        const dxo =
+          Math.sin(t * 0.55 + uy * 3.4 + ux * 1.6) * wave +
+          Math.sin(t * wf + sx) * wander;
+        const dyo =
+          Math.cos(t * 0.48 + ux * 3.1 - uy * 1.8) * wave +
+          Math.cos(t * (wf * 0.9) + sy) * wander;
+        const tx = cx + ux * size + dxo;
+        const ty = cy + uy * size + dyo;
         const dx = tx - p.x;
         const dy = ty - p.y;
         const dist = Math.hypot(dx, dy);

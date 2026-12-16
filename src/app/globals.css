@@ -12,6 +12,11 @@ body {
     overflow-x: clip;
 }
 
+html:has(#footer[data-compact]) {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground)) hsl(var(--foreground));
+}
+
 @layer components {
     .container {
         @apply mx-auto px-5 md:px-[10px] max-w-[80rem];
